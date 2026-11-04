@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="description" content="Noble Quality Store - Engineered Elegance. Discover curated precision tech, minimalist apparel, and artisan lifestyle essentials.">
   <meta name="keywords" content="luxury tech, audio, minimalist fashion, everyday carry, premium lifestyle">
   <title>NOBLE QUALITY STORE | Modern Engineered Lifestyle & Tech</title>
@@ -18,17 +18,421 @@
 <body>
 
   <!-- =========================================================================
-       1. Top Announcement Bar
+       Sticky Site Header (Desktop & Mobile Optimized - ProImprint Inspiration)
        ========================================================================= -->
-  <div class="announcement-bar" role="region" aria-label="Announcement">
-    <div class="announcement-content">
-      <span class="announcement-badge">Exclusive Drop</span>
-      <span>Seasonal Glow: Use code <strong class="announcement-code" id="announcementPromo" title="Click to copy">NOBLE20</strong> for 20% off all orders over ₹6,000! Free worldwide shipping over ₹7,999.</span>
+  <header class="site-header" id="siteHeader">
+    <!-- Desktop Primary Navigation Bar (>= 1024px) -->
+    <div class="header-desktop-bar">
+      <div class="container header-desktop-inner">
+        <!-- Brand Logo -->
+        <a href="#" class="brand-logo" aria-label="Noble Quality Store Homepage">
+          <div class="logo-symbol">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <span class="logo-title">NOBLE<span>.</span></span>
+            <span class="logo-subtitle">QUALITY STORE</span>
+          </div>
+        </a>
+
+        <!-- High-Visibility Inline Search Bar with Category Filter (ProImprint.com Layout) -->
+        <div class="desktop-search-container">
+          <div class="desktop-search-input-box">
+            <!-- Category Filter Dropdown -->
+            <div class="search-category-dropdown">
+              <select id="searchCategorySelect" class="search-cat-select" aria-label="Search Category Filter">
+                <option value="all" selected>All Categories</option>
+                <option value="Audio">Audio & Gear</option>
+                <option value="Workspace">Workspace</option>
+                <option value="Apparel">Apparel</option>
+                <option value="Travel">Travel & Carry</option>
+              </select>
+              <svg class="search-select-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+            
+            <div class="search-divider"></div>
+
+            <!-- Search Text Input -->
+            <div class="search-field-wrapper">
+              <input type="search" id="globalSearchInput" placeholder="Search curated audio, workspace, apparel, SKU..." autocomplete="off" aria-label="Search Catalog">
+              <button class="search-clear-btn" id="searchClearBtn" aria-label="Clear search input">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Search Action Button -->
+            <button class="search-submit-btn" id="searchSubmitBtn" aria-label="Execute search">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <span class="search-btn-label">Search</span>
+            </button>
+          </div>
+
+          <!-- Live Autocomplete Dropdown -->
+          <div class="search-autocomplete-dropdown" id="searchAutocompleteDropdown">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- Desktop Utility Actions (Account, Saved/Favorites, Cart) -->
+        <div class="desktop-utility-actions">
+          <!-- Account Dropdown Trigger -->
+          <div class="utility-item account-dropdown-wrapper">
+            <button class="utility-btn" id="desktopAccountBtn" aria-label="Account Settings & Profile" aria-haspopup="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <div class="utility-text-group">
+                <span class="utility-sublabel">Welcome</span>
+                <span class="utility-mainlabel">Account ▾</span>
+              </div>
+            </button>
+            <!-- Account Flyout Menu -->
+            <div class="account-flyout-menu" id="accountFlyoutMenu">
+              <div class="flyout-header">
+                <strong>Noble Client Portal</strong>
+                <span>Atelier membership & concierge</span>
+              </div>
+              <div class="flyout-links">
+                <a href="#" class="flyout-link" onclick="app.showToast('Signing in demo collector...', 'info'); return false;">Sign In / Join Collective</a>
+                <a href="#" class="flyout-link" onclick="app.showToast('Order tracking initiated. Enter invoice ID.', 'info'); return false;">Track Order Status</a>
+                <a href="#" class="flyout-link" onclick="app.openWishlistDrawer(); return false;">Saved Atelier Pieces</a>
+              </div>
+              <div class="flyout-footer">
+                <label for="currencySelect" class="flyout-currency-label">Currency:</label>
+                <select id="currencySelect" class="currency-select-inline" aria-label="Select Currency">
+                  <option value="INR" selected>INR (₹)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="JPY">JPY (¥)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Saved / Favorites (Wishlist) -->
+          <button class="utility-btn" id="wishlistTriggerBtn" aria-label="Open Wishlist Drawer" title="View Saved Items">
+            <div class="utility-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span class="action-badge" id="wishlistBadgeCount">0</span>
+            </div>
+            <div class="utility-text-group">
+              <span class="utility-sublabel">Favorites</span>
+              <span class="utility-mainlabel">Saved</span>
+            </div>
+          </button>
+
+          <!-- Cart Drawer Button -->
+          <button class="utility-btn cart-utility-btn" id="cartTriggerBtn" aria-label="Open Shopping Cart Drawer" title="View Cart">
+            <div class="utility-icon-box">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <path d="M16 10a4 4 0 0 1-8 0"></path>
+              </svg>
+              <span class="action-badge" id="cartBadgeCount">0</span>
+            </div>
+            <div class="utility-text-group">
+              <span class="utility-sublabel">Cart</span>
+              <span class="cart-btn-total" id="cartHeaderTotal">$0.00</span>
+            </div>
+          </button>
+        </div>
+      </div>
     </div>
-    <div class="topbar-actions">
-      <div class="currency-selector-wrapper">
-        <label for="currencySelect">Currency:</label>
-        <select id="currencySelect" class="currency-select" aria-label="Select Currency">
+
+    <!-- Desktop Secondary Category Navigation Bar with Clear Hover Dropdowns (>= 1024px) -->
+    <div class="desktop-category-bar">
+      <div class="container desktop-category-inner">
+        <nav class="desktop-cat-nav" aria-label="Product Categories">
+          <!-- Shop All -->
+          <a href="#catalog" class="desktop-cat-link active" data-category="all">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span>All Products</span>
+          </a>
+
+          <!-- Audio & Gear Dropdown -->
+          <div class="desktop-dropdown-item">
+            <a href="#catalog" class="desktop-cat-link dropdown-toggle-link" data-category="Audio">
+              <span>Audio & Gear</span>
+              <svg class="dropdown-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </a>
+            <div class="desktop-dropdown-menu">
+              <div class="dropdown-col">
+                <span class="dropdown-heading">Acoustic Precision</span>
+                <a href="#catalog" class="dropdown-link" data-category="Audio" data-subcategory="headphones">Studio Headphones</a>
+                <a href="#catalog" class="dropdown-link" data-category="Audio" data-subcategory="earbuds">ANC Wireless Earbuds</a>
+                <a href="#catalog" class="dropdown-link" data-category="Audio" data-subcategory="monitors">Audiophile In-Ear Monitors</a>
+              </div>
+              <div class="dropdown-col">
+                <span class="dropdown-heading">DACs & Audio Tech</span>
+                <a href="#catalog" class="dropdown-link" data-category="Audio" data-subcategory="dac">Desktop Amplifiers & DACs</a>
+                <a href="#catalog" class="dropdown-link" data-category="Audio" data-subcategory="cables">Braided Audiophile Cables</a>
+                <a href="#catalog" class="dropdown-link" data-category="Audio" data-subcategory="cases">Machined Headphone Stands</a>
+              </div>
+              <div class="dropdown-promo-card">
+                <span class="promo-card-tag">Featured Audio</span>
+                <strong class="promo-card-title">Apex Studio ANC</strong>
+                <p class="promo-card-desc">Aerospace titanium housing with 40mm planar beryllium drivers.</p>
+                <a href="#catalog" class="promo-card-action" data-category="Audio">View Audio Gear &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Workspace Design Dropdown -->
+          <div class="desktop-dropdown-item">
+            <a href="#catalog" class="desktop-cat-link dropdown-toggle-link" data-category="Workspace">
+              <span>Workspace</span>
+              <svg class="dropdown-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </a>
+            <div class="desktop-dropdown-menu">
+              <div class="dropdown-col">
+                <span class="dropdown-heading">Architecture & Ergonomics</span>
+                <a href="#catalog" class="dropdown-link" data-category="Workspace" data-subcategory="keyboards">Mechanical Keyboards</a>
+                <a href="#catalog" class="dropdown-link" data-category="Workspace" data-subcategory="seating">Ergonomic Mesh Seating</a>
+                <a href="#catalog" class="dropdown-link" data-category="Workspace" data-subcategory="arms">Articulating Monitor Arms</a>
+              </div>
+              <div class="dropdown-col">
+                <span class="dropdown-heading">Desk Surfaces & EDC</span>
+                <a href="#catalog" class="dropdown-link" data-category="Workspace" data-subcategory="deskmats">Full-Grain Leather Mats</a>
+                <a href="#catalog" class="dropdown-link" data-category="Workspace" data-subcategory="organizers">Solid Walnut Racks</a>
+                <a href="#catalog" class="dropdown-link" data-category="Workspace" data-subcategory="cableblocks">Magnetic Cable Blocks</a>
+              </div>
+              <div class="dropdown-promo-card">
+                <span class="promo-card-tag">Desk Setup</span>
+                <strong class="promo-card-title">Nordic Birch Deck</strong>
+                <p class="promo-card-desc">Architectural riser crafted from sustainable Baltic birch ply.</p>
+                <a href="#catalog" class="promo-card-action" data-category="Workspace">Shop Workspace &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Minimalist Apparel Dropdown -->
+          <div class="desktop-dropdown-item">
+            <a href="#catalog" class="desktop-cat-link dropdown-toggle-link" data-category="Apparel">
+              <span>Apparel</span>
+              <svg class="dropdown-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </a>
+            <div class="desktop-dropdown-menu">
+              <div class="dropdown-col">
+                <span class="dropdown-heading">Natural Performance</span>
+                <a href="#catalog" class="dropdown-link" data-category="Apparel" data-subcategory="tees">100% Merino Wool Tees</a>
+                <a href="#catalog" class="dropdown-link" data-category="Apparel" data-subcategory="hoodies">Heavyweight Loopback Hoodies</a>
+                <a href="#catalog" class="dropdown-link" data-category="Apparel" data-subcategory="trousers">Technical Commuter Trousers</a>
+              </div>
+              <div class="dropdown-col">
+                <span class="dropdown-heading">Weather Defense</span>
+                <a href="#catalog" class="dropdown-link" data-category="Apparel" data-subcategory="outerwear">3-Layer Waterproof Shells</a>
+                <a href="#catalog" class="dropdown-link" data-category="Apparel" data-subcategory="caps">Water-Repellent Atelier Caps</a>
+                <a href="#catalog" class="dropdown-link" data-category="Apparel" data-subcategory="socks">Cushioned Merino Socks</a>
+              </div>
+              <div class="dropdown-promo-card">
+                <span class="promo-card-tag">Natural Tech</span>
+                <strong class="promo-card-title">Pure Merino Line</strong>
+                <p class="promo-card-desc">Non-mulesed superfine 17.5-micron Australian merino wool.</p>
+                <a href="#catalog" class="promo-card-action" data-category="Apparel">Explore Apparel &rarr;</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Travel & Carry Dropdown -->
+          <div class="desktop-dropdown-item">
+            <a href="#catalog" class="desktop-cat-link dropdown-toggle-link" data-category="Travel">
+              <span>Travel & Carry</span>
+              <span class="nav-badge-deal">HOT</span>
+              <svg class="dropdown-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </a>
+            <div class="desktop-dropdown-menu">
+              <div class="dropdown-col">
+                <span class="dropdown-heading">Modular Luggage</span>
+                <a href="#catalog" class="dropdown-link" data-category="Travel" data-subcategory="backpacks">Ballistic Nylon 28L Packs</a>
+                <a href="#catalog" class="dropdown-link" data-category="Travel" data-subcategory="slings">Quick-Draw Crossbody Slings</a>
+                <a href="#catalog" class="dropdown-link" data-category="Travel" data-subcategory="duffels">Overnight Weatherproof Duffels</a>
+              </div>
+              <div class="dropdown-col">
+                <span class="dropdown-heading">Modular Travel Accessories</span>
+                <a href="#catalog" class="dropdown-link" data-category="Travel" data-subcategory="pouches">Origami Tech Cable Pouches</a>
+                <a href="#catalog" class="dropdown-link" data-category="Travel" data-subcategory="wallets">RFID Blocking Passports</a>
+                <a href="#catalog" class="dropdown-link" data-category="Travel" data-subcategory="fidlock">Fidlock Magnetic Key Clips</a>
+              </div>
+              <div class="dropdown-promo-card">
+                <span class="promo-card-tag">EDC Proven</span>
+                <strong class="promo-card-title">Voyager Ballistic 28L</strong>
+                <p class="promo-card-desc">1680D Cordura ballistic fabric with waterproof YKK AquaGuard.</p>
+                <a href="#catalog" class="promo-card-action" data-category="Travel">Shop Travel Gear &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- Right Quick Promo / Filter Button -->
+        <div class="desktop-subnav-right">
+          <button class="nav-filter-btn" id="navFilterBtn" aria-label="Toggle Catalog Filters" title="Toggle Filters">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+            <span>Filters</span>
+          </button>
+          <div class="subnav-guarantee-badge" onclick="app.showToast('2-Year Unconditional Hardware Guarantee on all items.', 'info');">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span>2-Year Warranty Portal</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Compact Sticky Navigation Header (< 1024px) -->
+    <div class="header-mobile-bar">
+      <!-- Left: Hamburger Button -->
+      <button class="mobile-header-btn mobile-hamburger-btn" id="mobileNavToggle" aria-label="Open mobile menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Center: Centered Logo -->
+      <a href="#" class="mobile-brand-logo" aria-label="Noble Quality Store Homepage">
+        <div class="logo-symbol mobile-logo-symbol">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <span class="mobile-logo-title">NOBLE<span>.</span></span>
+      </a>
+
+      <!-- Right: Quick Action Buttons (Search Toggle, Cart with Badge) -->
+      <div class="mobile-header-actions">
+        <!-- Search Toggle Button -->
+        <button class="mobile-header-btn" id="mobileSearchToggleBtn" aria-label="Toggle mobile search bar" title="Search">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <!-- Cart Button with Count Badge -->
+        <button class="mobile-header-btn mobile-cart-btn" id="mobileCartTriggerBtn" aria-label="Open Cart" title="View Cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="action-badge mobile-badge" id="mobileCartBadgeCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Expandable Search Bar (Directly below mobile header row) -->
+    <div class="mobile-expandable-search" id="mobileExpandableSearch">
+      <div class="mobile-search-form">
+        <!-- Mobile Category Select -->
+        <div class="mobile-search-cat-wrapper">
+          <select id="mobileSearchCategorySelect" class="mobile-search-cat-select" aria-label="Mobile Search Category">
+            <option value="all">All</option>
+            <option value="Audio">Audio</option>
+            <option value="Workspace">Workspace</option>
+            <option value="Apparel">Apparel</option>
+            <option value="Travel">Travel</option>
+          </select>
+          <svg class="search-select-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+
+        <div class="mobile-search-field-box">
+          <input type="search" id="mobileSearchInput" placeholder="Search curated products, gear, apparel..." autocomplete="off" aria-label="Search Catalog on Mobile">
+          <button class="search-clear-btn" id="mobileSearchClearBtn" aria-label="Clear mobile search input">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <button class="mobile-search-action-btn" id="mobileSearchSubmitBtn" aria-label="Submit Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Autocomplete Container -->
+      <div class="search-autocomplete-dropdown mobile-autocomplete-dropdown" id="mobileSearchAutocompleteDropdown"></div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       Slide-Out Mobile Navigation Drawer (< 1024px) with Accordion Subcategories
+       ========================================================================= -->
+  <div class="drawer-backdrop" id="mobileNavBackdrop"></div>
+  <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation Drawer">
+    <!-- Drawer Header -->
+    <div class="mobile-nav-header">
+      <div class="brand-logo" style="gap: 0.5rem;">
+        <div class="logo-symbol" style="width: 32px; height: 32px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div class="logo-title" style="color: #FFF; font-size: 1.15rem;">NOBLE<span>.</span></div>
+      </div>
+      <button class="drawer-close-btn" id="mobileNavCloseBtn" aria-label="Close menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Quick User Bar & Currency Select in Drawer -->
+    <div class="mobile-drawer-user-card">
+      <div class="drawer-user-info">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Noble Collective Portal</span>
+      </div>
+      <div class="drawer-currency-box">
+        <label for="mobileCurrencySelect">Currency:</label>
+        <select id="mobileCurrencySelect" class="currency-select-inline" aria-label="Select Currency on Mobile">
           <option value="INR" selected>INR (₹)</option>
           <option value="USD">USD ($)</option>
           <option value="EUR">EUR (€)</option>
@@ -37,130 +441,103 @@
         </select>
       </div>
     </div>
-  </div>
 
-  <!-- =========================================================================
-       2. Sticky Header & Navigation
-       ========================================================================= -->
-  <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <!-- Brand Logo -->
-      <a href="#" class="brand-logo" aria-label="Noble Quality Store Homepage">
-        <div class="logo-symbol">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-            <polyline points="2 17 12 22 22 17"></polyline>
-            <polyline points="2 12 12 17 22 12"></polyline>
-          </svg>
-        </div>
-        <div class="logo-text">
-          <span class="logo-title">NOBLE<span>.</span></span>
-          <span class="logo-subtitle">QUALITY STORE</span>
-        </div>
-      </a>
-
-      <!-- Desktop Navigation Menu -->
-      <nav class="nav-menu" aria-label="Main Navigation">
-        <a href="#catalog" class="nav-link active" data-category="all">Shop All</a>
-        <a href="#catalog" class="nav-link" data-category="Audio">Audio & Gear</a>
-        <a href="#catalog" class="nav-link" data-category="Workspace">Workspace</a>
-        <a href="#catalog" class="nav-link" data-category="Apparel">Apparel</a>
-        <a href="#catalog" class="nav-link" data-category="Travel">Travel & Carry <span class="nav-badge-deal">HOT</span></a>
-      </nav>
-
-      <!-- Live Search Bar -->
-      <div class="header-search-wrapper">
-        <div class="search-input-box">
-          <span class="search-icon-prefix">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </span>
-          <input type="search" id="globalSearchInput" placeholder="Search curated products, gear, apparel..." autocomplete="off" aria-label="Search Catalog">
-          <button class="search-clear-btn" id="searchClearBtn" aria-label="Clear search input">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-        <!-- Live Autocomplete Dropdown -->
-        <div class="search-autocomplete-dropdown" id="searchAutocompleteDropdown">
-          <!-- Populated dynamically via JS -->
-        </div>
-      </div>
-
-      <!-- Utility Actions (Filters, Wishlist & Cart & Hamburger) -->
-      <div class="header-actions">
-        <!-- Navigation Filter Toggle Button -->
-        <button class="nav-filter-btn" id="navFilterBtn" aria-label="Toggle Catalog Filters" title="Toggle Filters">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
-          </svg>
-          <span>Filters</span>
-          <span class="filter-toggle-arrow">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9"></polyline>
-            </svg>
-          </span>
-        </button>
-
-        <!-- Wishlist Button -->
-        <button class="action-btn" id="wishlistTriggerBtn" aria-label="Open Wishlist Drawer" title="View Wishlist">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-          </svg>
-          <span class="action-badge" id="wishlistBadgeCount">0</span>
-        </button>
-
-        <!-- Cart Drawer Button -->
-        <button class="cart-btn-wrapper" id="cartTriggerBtn" aria-label="Open Shopping Cart Drawer" title="View Cart">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-          <span class="action-badge" id="cartBadgeCount">0</span>
-          <span class="cart-btn-total" id="cartHeaderTotal">$0.00</span>
-        </button>
-
-        <!-- Mobile Hamburger -->
-        <button class="action-btn hamburger-btn" id="mobileNavToggle" aria-label="Toggle mobile menu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- =========================================================================
-       3. Mobile Slide-Over Navigation
-       ========================================================================= -->
-  <div class="drawer-backdrop" id="mobileNavBackdrop"></div>
-  <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation Drawer">
-    <div class="mobile-nav-header">
-      <div class="logo-title" style="color: #FFF;">NOBLE<span>.</span></div>
-      <button class="drawer-close-btn" id="mobileNavCloseBtn" aria-label="Close menu">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-    </div>
+    <!-- Mobile Accordion Subcategory Navigation -->
     <div class="mobile-nav-links">
-      <a href="#catalog" class="mobile-nav-link" id="mobileFilterNavLink" style="color: var(--amber-400);">
-        <span>⚡ Filter Catalog</span>
-        <span>&rarr;</span>
+      <!-- Direct Link: Shop All -->
+      <a href="#catalog" class="mobile-nav-link direct-link" data-category="all">
+        <span>⚡ Shop All Curated Pieces</span>
+        <span class="mobile-link-arrow">&rarr;</span>
       </a>
-      <a href="#catalog" class="mobile-nav-link" data-category="all">Shop All <span>&rarr;</span></a>
-      <a href="#catalog" class="mobile-nav-link" data-category="Audio">Audio & Gear <span>&rarr;</span></a>
-      <a href="#catalog" class="mobile-nav-link" data-category="Workspace">Workspace Design <span>&rarr;</span></a>
-      <a href="#catalog" class="mobile-nav-link" data-category="Apparel">Minimalist Apparel <span>&rarr;</span></a>
-      <a href="#catalog" class="mobile-nav-link" data-category="Travel">Travel & Carry <span>&rarr;</span></a>
+
+      <!-- Accordion: Audio & Gear -->
+      <div class="mobile-accordion-group">
+        <button class="mobile-accordion-trigger" aria-expanded="false">
+          <span class="accordion-title-wrap">
+            <span class="accordion-icon">🎧</span>
+            <span>Audio & Gear</span>
+          </span>
+          <span class="accordion-toggle-sym">+</span>
+        </button>
+        <div class="mobile-accordion-panel">
+          <a href="#catalog" class="mobile-sublink" data-category="Audio">All Audio Gear</a>
+          <a href="#catalog" class="mobile-sublink" data-category="Audio" data-subcategory="headphones">Studio Headphones</a>
+          <a href="#catalog" class="mobile-sublink" data-category="Audio" data-subcategory="earbuds">ANC Wireless Earbuds</a>
+          <a href="#catalog" class="mobile-sublink" data-category="Audio" data-subcategory="dac">Desktop Amps & DACs</a>
+          <a href="#catalog" class="mobile-sublink" data-category="Audio" data-subcategory="cables">Audiophile Accessories</a>
+        </div>
+      </div>
+
+      <!-- Accordion: Workspace Design -->
+      <div class="mobile-accordion-group">
+        <button class="mobile-accordion-trigger" aria-expanded="false">
+          <span class="accordion-title-wrap">
+            <span class="accordion-icon">🖥️</span>
+            <span>Workspace Design</span>
+          </span>
+          <span class="accordion-toggle-sym">+</span>
+        </button>
+        <div class="mobile-accordion-panel">
+          <a href="#catalog" class="mobile-sublink" data-category="Workspace">All Workspace</a>
+          <a href="#catalog" class="mobile-sublink" data-category="Workspace" data-subcategory="keyboards">Mechanical Keyboards</a>
+          <a href="#catalog" class="mobile-sublink" data-category="Workspace" data-subcategory="seating">Ergonomic Mesh Seating</a>
+          <a href="#catalog" class="mobile-sublink" data-category="Workspace" data-subcategory="deskmats">Full-Grain Desk Mats</a>
+          <a href="#catalog" class="mobile-sublink" data-category="Workspace" data-subcategory="arms">Articulating Monitor Arms</a>
+        </div>
+      </div>
+
+      <!-- Accordion: Minimalist Apparel -->
+      <div class="mobile-accordion-group">
+        <button class="mobile-accordion-trigger" aria-expanded="false">
+          <span class="accordion-title-wrap">
+            <span class="accordion-icon">🧥</span>
+            <span>Minimalist Apparel</span>
+          </span>
+          <span class="accordion-toggle-sym">+</span>
+        </button>
+        <div class="mobile-accordion-panel">
+          <a href="#catalog" class="mobile-sublink" data-category="Apparel">All Apparel</a>
+          <a href="#catalog" class="mobile-sublink" data-category="Apparel" data-subcategory="tees">100% Merino Wool Tees</a>
+          <a href="#catalog" class="mobile-sublink" data-category="Apparel" data-subcategory="hoodies">Heavyweight Hoodies</a>
+          <a href="#catalog" class="mobile-sublink" data-category="Apparel" data-subcategory="outerwear">Weatherproof Shells</a>
+          <a href="#catalog" class="mobile-sublink" data-category="Apparel" data-subcategory="trousers">Technical Commuter Wear</a>
+        </div>
+      </div>
+
+      <!-- Accordion: Travel & Carry -->
+      <div class="mobile-accordion-group">
+        <button class="mobile-accordion-trigger" aria-expanded="false">
+          <span class="accordion-title-wrap">
+            <span class="accordion-icon">🎒</span>
+            <span>Travel & Carry</span>
+            <span class="nav-badge-deal" style="margin-left: 0.5rem;">HOT</span>
+          </span>
+          <span class="accordion-toggle-sym">+</span>
+        </button>
+        <div class="mobile-accordion-panel">
+          <a href="#catalog" class="mobile-sublink" data-category="Travel">All Travel & Carry</a>
+          <a href="#catalog" class="mobile-sublink" data-category="Travel" data-subcategory="backpacks">Ballistic Backpacks</a>
+          <a href="#catalog" class="mobile-sublink" data-category="Travel" data-subcategory="slings">Modular EDC Slings</a>
+          <a href="#catalog" class="mobile-sublink" data-category="Travel" data-subcategory="pouches">Cable & Tech Pouches</a>
+          <a href="#catalog" class="mobile-sublink" data-category="Travel" data-subcategory="duffels">Weekend Duffels</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Quick Actions Bottom -->
+    <div class="mobile-drawer-footer">
+      <button class="mobile-drawer-action-btn" id="mobileDrawerWishlistBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        <span>Saved Items (<span id="mobileDrawerWishlistCount">0</span>)</span>
+      </button>
+      <button class="mobile-drawer-action-btn" onclick="app.showToast('Connecting with 24/7 concierge specialist...', 'info'); return false;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>Live Concierge Chat</span>
+      </button>
     </div>
   </aside>
 
@@ -722,7 +1099,7 @@
                 <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                 <line x1="3" y1="6" x2="21" y2="6"></line>
               </svg>
-              Add to Bag
+              <span>Add to Cart</span>
             </button>
 
             <button class="modal-wishlist-toggle" id="modalWishlistToggleBtn" aria-label="Toggle Wishlist">
@@ -803,16 +1180,16 @@
   </button>
 
   <!-- =========================================================================
-       12. Multi-Column Dark Footer
+       12. Mobile-Optimized Accordion Footer (Eliminates excessive vertical height)
        ========================================================================= -->
   <footer class="site-footer">
-    <!-- Newsletter Bar -->
+    <!-- Newsletter Bar (Compact & Sleek) -->
     <div class="footer-newsletter-section">
       <div class="container">
         <div class="newsletter-box">
           <div class="newsletter-text">
             <h3>Join the Noble Collective</h3>
-            <p>Receive private invitations to seasonal drops, architectural archives, and 15% off your maiden order.</p>
+            <p>Private invitations to seasonal drops & 15% off your maiden order.</p>
           </div>
           <form class="newsletter-form" id="newsletterForm" novalidate action="javascript:void(0);">
             <input type="email" 
@@ -831,10 +1208,11 @@
       </div>
     </div>
 
-    <!-- Main Footer Links -->
+    <!-- Main Footer Links (Desktop Grid / Mobile Accordions) -->
     <div class="footer-links-section">
       <div class="container footer-grid">
         
+        <!-- Brand Info & Socials -->
         <div class="footer-brand-info">
           <a href="#" class="brand-logo" style="text-decoration: none;">
             <div class="logo-symbol">
@@ -850,77 +1228,106 @@
             </div>
           </a>
           <p class="footer-brand-desc">
-            Precision industrial design meets acoustic purity and enduring textiles. Crafted without compromise for discerning tastemakers worldwide.
+            Precision industrial design meets acoustic purity. Crafted without compromise for discerning collectors.
           </p>
           <div class="footer-socials">
             <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Twitter">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
               </svg>
             </a>
             <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
                 <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
               </svg>
             </a>
             <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
               </svg>
             </a>
             <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
                 <rect x="2" y="9" width="4" height="12"></rect>
                 <circle cx="4" cy="4" r="2"></circle>
               </svg>
             </a>
           </div>
+
+          <!-- Mobile Quick Category Chip Navigation -->
+          <div class="footer-mobile-chips">
+            <span class="footer-chip-title">Quick Jump:</span>
+            <div class="footer-chip-group">
+              <a href="#catalog" class="footer-chip-pill" data-category="Audio">Audio</a>
+              <a href="#catalog" class="footer-chip-pill" data-category="Workspace">Workspace</a>
+              <a href="#catalog" class="footer-chip-pill" data-category="Apparel">Apparel</a>
+              <a href="#catalog" class="footer-chip-pill" data-category="Travel">Travel</a>
+            </div>
+          </div>
         </div>
 
-        <div>
-          <h4 class="footer-column-title">Curated Collections</h4>
-          <ul class="footer-links-list">
-            <li><a href="#catalog" class="footer-link" data-category="Audio">Acoustic Precision Audio</a></li>
-            <li><a href="#catalog" class="footer-link" data-category="Workspace">Architectural Workspaces</a></li>
-            <li><a href="#catalog" class="footer-link" data-category="Apparel">Technical Merino Apparel</a></li>
-            <li><a href="#catalog" class="footer-link" data-category="Travel">Ballistic Nylon EDC & Travel</a></li>
-            <li><a href="#catalog" class="footer-link" data-category="all">Limited Atelier Editions</a></li>
-          </ul>
+        <!-- Accordion Col 1: Collections -->
+        <div class="footer-col-accordion">
+          <button class="footer-accordion-header" aria-expanded="false">
+            <span class="footer-column-title">Curated Collections</span>
+            <span class="footer-accordion-icon">+</span>
+          </button>
+          <div class="footer-accordion-content">
+            <ul class="footer-links-list">
+              <li><a href="#catalog" class="footer-link" data-category="Audio">Acoustic Precision Audio</a></li>
+              <li><a href="#catalog" class="footer-link" data-category="Workspace">Architectural Workspaces</a></li>
+              <li><a href="#catalog" class="footer-link" data-category="Apparel">Technical Merino Apparel</a></li>
+              <li><a href="#catalog" class="footer-link" data-category="Travel">Ballistic Nylon EDC & Travel</a></li>
+              <li><a href="#catalog" class="footer-link" data-category="all">Limited Atelier Editions</a></li>
+            </ul>
+          </div>
         </div>
 
-        <div>
-          <h4 class="footer-column-title">Client Concierge</h4>
-          <ul class="footer-links-list">
-            <li><a href="#" class="footer-link" onclick="app.showToast('Connecting you with concierge...', 'info'); return false;">Order Status & Tracking</a></li>
-            <li><a href="#" class="footer-link" onclick="app.showToast('Return portal opened.', 'info'); return false;">Complimentary Returns</a></li>
-            <li><a href="#" class="footer-link" onclick="app.showToast('Warranty terms: 2-year full coverage on all hardware.', 'info'); return false;">2-Year Warranty Portal</a></li>
-            <li><a href="#" class="footer-link" onclick="app.showToast('Live audio consultation: support@noblequalitystore.io', 'info'); return false;">Acoustic Consultation</a></li>
-            <li><a href="#" class="footer-link" onclick="app.showToast('Corporate bespoke orders: vip@noblequalitystore.io', 'info'); return false;">Corporate & Atelier Gifting</a></li>
-          </ul>
+        <!-- Accordion Col 2: Client Concierge -->
+        <div class="footer-col-accordion">
+          <button class="footer-accordion-header" aria-expanded="false">
+            <span class="footer-column-title">Client Concierge</span>
+            <span class="footer-accordion-icon">+</span>
+          </button>
+          <div class="footer-accordion-content">
+            <ul class="footer-links-list">
+              <li><a href="#" class="footer-link" onclick="app.showToast('Connecting you with concierge...', 'info'); return false;">Order Status & Tracking</a></li>
+              <li><a href="#" class="footer-link" onclick="app.showToast('Return portal opened.', 'info'); return false;">Complimentary Returns</a></li>
+              <li><a href="#" class="footer-link" onclick="app.showToast('Warranty: 2-year coverage on all hardware.', 'info'); return false;">2-Year Warranty Portal</a></li>
+              <li><a href="#" class="footer-link" onclick="app.showToast('Live audio consultation: support@noblequalitystore.io', 'info'); return false;">Acoustic Consultation</a></li>
+              <li><a href="#" class="footer-link" onclick="app.showToast('Corporate bespoke orders: vip@noblequalitystore.io', 'info'); return false;">Corporate & Atelier Gifting</a></li>
+            </ul>
+          </div>
         </div>
 
-        <div>
-          <h4 class="footer-column-title">Integrity & Policies</h4>
-          <ul class="footer-links-list">
-            <li><a href="#" class="footer-link" onclick="return false;">Carbon-Neutral Commitment</a></li>
-            <li><a href="#" class="footer-link" onclick="return false;">Ethical Material Sourcing</a></li>
-            <li><a href="#" class="footer-link" onclick="return false;">Privacy Rights & Security</a></li>
-            <li><a href="#" class="footer-link" onclick="return false;">Terms of Service</a></li>
-            <li><a href="#" class="footer-link" onclick="return false;">Accessibility Conformance</a></li>
-          </ul>
+        <!-- Accordion Col 3: Integrity & Policies -->
+        <div class="footer-col-accordion">
+          <button class="footer-accordion-header" aria-expanded="false">
+            <span class="footer-column-title">Integrity & Policies</span>
+            <span class="footer-accordion-icon">+</span>
+          </button>
+          <div class="footer-accordion-content">
+            <ul class="footer-links-list">
+              <li><a href="#" class="footer-link" onclick="return false;">Carbon-Neutral Commitment</a></li>
+              <li><a href="#" class="footer-link" onclick="return false;">Ethical Material Sourcing</a></li>
+              <li><a href="#" class="footer-link" onclick="return false;">Privacy Rights & Security</a></li>
+              <li><a href="#" class="footer-link" onclick="return false;">Terms of Service</a></li>
+              <li><a href="#" class="footer-link" onclick="return false;">Accessibility Conformance</a></li>
+            </ul>
+          </div>
         </div>
 
       </div>
     </div>
 
-    <!-- Bottom Copyright & Payment Gateways -->
+    <!-- Concise Single Bottom Row: Copyright & Payment Badges -->
     <div class="footer-bottom-bar">
       <div class="container footer-bottom-inner">
-        <div>
-          &copy; 2026 NOBLE QUALITY STORE Inc. All rights reserved. Designed with pure HTML5, CSS3, & Vanilla JavaScript.
+        <div class="footer-copyright-text">
+          &copy; 2026 NOBLE QUALITY STORE Inc. All rights reserved.
         </div>
         <div class="payment-badges">
           <span class="payment-badge-pill">APPLE PAY</span>
@@ -933,6 +1340,19 @@
       </div>
     </div>
   </footer>
+
+  <!-- =========================================================================
+       Persistent Floating Live Concierge Button (ProImprint.com Feature)
+       ========================================================================= -->
+  <aside class="floating-concierge-container" aria-label="Live Customer Concierge">
+    <button class="floating-concierge-btn" id="floatingConciergeBtn" aria-label="Open Live Concierge Chat" title="Chat with Live Specialist">
+      <span class="concierge-live-dot"></span>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span class="concierge-btn-text">Live Concierge</span>
+    </button>
+  </aside>
 
   <!-- Modular Vanilla JavaScript Application -->
   <script src="app.js" defer></script>

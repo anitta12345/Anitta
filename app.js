@@ -698,12 +698,12 @@
                 <span class="product-card-price-current">${formatMoney(item.price)}</span>
                 ${item.originalPrice ? `<span class="product-card-price-original">${formatMoney(item.originalPrice)}</span>` : ''}
               </div>
-              <button class="product-card-add-btn" onclick="app.addToCart(${item.id})">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <button class="product-card-add-btn" onclick="app.addToCart(${item.id})" aria-label="Add ${item.name} to Cart">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
                   <line x1="3" y1="6" x2="21" y2="6"></line>
                 </svg>
-                Add to Bag
+                <span>Add to Cart</span>
               </button>
             </div>
           </div>
@@ -874,6 +874,8 @@
 
     // Update Header Badges
     if (cartBadgeCount) cartBadgeCount.textContent = totals.totalItems;
+    const mobileCartBadge = document.getElementById('mobileCartBadgeCount');
+    if (mobileCartBadge) mobileCartBadge.textContent = totals.totalItems;
     if (cartDrawerCount) cartDrawerCount.textContent = totals.totalItems;
     if (cartHeaderTotal) cartHeaderTotal.textContent = formatMoney(totals.totalUSD);
 
@@ -1045,6 +1047,8 @@
 
     if (badge) badge.textContent = state.wishlist.length;
     if (drawerCount) drawerCount.textContent = state.wishlist.length;
+    const mobileDrawerCount = document.getElementById('mobileDrawerWishlistCount');
+    if (mobileDrawerCount) mobileDrawerCount.textContent = state.wishlist.length;
 
     if (!container) return;
 
@@ -1322,82 +1326,136 @@
   }
 
   /* ==========================================================================
-     11. Live Autocomplete Search System
+     11. Live Autocomplete Search System (Desktop & Mobile with Category Filter)
      ========================================================================== */
   function setupLiveSearch() {
-    const input = document.getElementById('globalSearchInput');
-    const dropdown = document.getElementById('searchAutocompleteDropdown');
-    const clearBtn = document.getElementById('searchClearBtn');
+    function initSearchInstance(inputId, dropdownId, clearBtnId, categorySelectId, submitBtnId) {
+      const input = document.getElementById(inputId);
+      const dropdown = document.getElementById(dropdownId);
+      const clearBtn = document.getElementById(clearBtnId);
+      const catSelect = document.getElementById(categorySelectId);
+      const submitBtn = document.getElementById(submitBtnId);
 
-    if (!input || !dropdown) return;
+      if (!input || !dropdown) return;
 
-    input.addEventListener('input', (e) => {
-      const query = e.target.value.toLowerCase().trim();
-      
-      if (clearBtn) {
-        clearBtn.classList.toggle('active', query.length > 0);
-      }
+      function performLiveSearch() {
+        const query = input.value.toLowerCase().trim();
+        const catFilter = catSelect ? catSelect.value : 'all';
 
-      if (query.length < 2) {
-        dropdown.classList.remove('open');
-        dropdown.innerHTML = '';
-        return;
-      }
+        if (clearBtn) {
+          clearBtn.classList.toggle('active', query.length > 0);
+        }
 
-      const matches = state.products.filter(p => 
-        p.name.toLowerCase().includes(query) ||
-        p.category.toLowerCase().includes(query) ||
-        p.description.toLowerCase().includes(query)
-      ).slice(0, 5);
+        if (query.length < 2) {
+          dropdown.classList.remove('open');
+          dropdown.innerHTML = '';
+          return;
+        }
 
-      if (matches.length === 0) {
-        dropdown.innerHTML = `<div class="search-no-results">No curated pieces match "<strong>${query}</strong>"</div>`;
-        dropdown.classList.add('open');
-        return;
-      }
+        const matches = state.products.filter(p => {
+          const matchesCat = catFilter === 'all' || p.category === catFilter;
+          const matchesQuery = p.name.toLowerCase().includes(query) ||
+                               p.category.toLowerCase().includes(query) ||
+                               p.description.toLowerCase().includes(query);
+          return matchesCat && matchesQuery;
+        }).slice(0, 5);
 
-      dropdown.innerHTML = matches.map(p => `
-        <div class="search-result-item" onclick="app.handleSearchResultClick(${p.id})">
-          <img src="${p.images[0]}" alt="${p.name}" class="search-result-img" loading="lazy">
-          <div class="search-result-info">
-            <div class="search-result-title">${p.name}</div>
-            <div class="search-result-meta">
-              <span>${p.category}</span>
-              <span>&bull;</span>
-              <span class="search-result-price">${formatMoney(p.price)}</span>
+        if (matches.length === 0) {
+          dropdown.innerHTML = `<div class="search-no-results">No curated pieces match "<strong>${query}</strong>" ${catFilter !== 'all' ? `in ${catFilter}` : ''}</div>`;
+          dropdown.classList.add('open');
+          return;
+        }
+
+        dropdown.innerHTML = matches.map(p => `
+          <div class="search-result-item" onclick="app.handleSearchResultClick(${p.id})">
+            <img src="${p.images[0]}" alt="${p.name}" class="search-result-img" loading="lazy">
+            <div class="search-result-info">
+              <div class="search-result-title">${p.name}</div>
+              <div class="search-result-meta">
+                <span>${p.category}</span>
+                <span>&bull;</span>
+                <span class="search-result-price">${formatMoney(p.price)}</span>
+              </div>
             </div>
           </div>
-        </div>
-      `).join('');
+        `).join('');
 
-      dropdown.classList.add('open');
-    });
+        dropdown.classList.add('open');
+      }
 
-    if (clearBtn) {
-      clearBtn.addEventListener('click', () => {
-        input.value = '';
-        clearBtn.classList.remove('active');
+      function executeSearch() {
+        const query = input.value.trim();
+        const catFilter = catSelect ? catSelect.value : 'all';
+
+        state.filters.search = query;
+        if (catFilter !== 'all') {
+          state.filters.categories = [catFilter];
+          syncCategoryCheckboxes();
+        }
+        renderProducts();
         dropdown.classList.remove('open');
-        input.focus();
+
+        const mobileExpandable = document.getElementById('mobileExpandableSearch');
+        if (mobileExpandable) mobileExpandable.classList.remove('open');
+
+        const catalogEl = document.getElementById('catalog');
+        if (catalogEl) {
+          catalogEl.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+
+      input.addEventListener('input', performLiveSearch);
+
+      if (catSelect) {
+        catSelect.addEventListener('change', performLiveSearch);
+      }
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          input.value = '';
+          clearBtn.classList.remove('active');
+          dropdown.classList.remove('open');
+          input.focus();
+        });
+      }
+
+      if (submitBtn) {
+        submitBtn.addEventListener('click', executeSearch);
+      }
+
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          executeSearch();
+        }
+      });
+
+      // Close autocomplete when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!input.contains(e.target) && !dropdown.contains(e.target) && !(submitBtn && submitBtn.contains(e.target))) {
+          dropdown.classList.remove('open');
+        }
       });
     }
 
-    // Close autocomplete when clicking outside
-    document.addEventListener('click', (e) => {
-      if (!input.contains(e.target) && !dropdown.contains(e.target)) {
-        dropdown.classList.remove('open');
-      }
-    });
+    // Initialize Desktop Search
+    initSearchInstance('globalSearchInput', 'searchAutocompleteDropdown', 'searchClearBtn', 'searchCategorySelect', 'searchSubmitBtn');
+
+    // Initialize Mobile Expandable Search
+    initSearchInstance('mobileSearchInput', 'mobileSearchAutocompleteDropdown', 'mobileSearchClearBtn', 'mobileSearchCategorySelect', 'mobileSearchSubmitBtn');
   }
 
   function handleSearchResultClick(productId) {
-    const dropdown = document.getElementById('searchAutocompleteDropdown');
-    const input = document.getElementById('globalSearchInput');
-    if (dropdown) dropdown.classList.remove('open');
-    if (input) input.value = '';
-    const clearBtn = document.getElementById('searchClearBtn');
-    if (clearBtn) clearBtn.classList.remove('active');
-    
+    document.querySelectorAll('.search-autocomplete-dropdown').forEach(d => d.classList.remove('open'));
+    const desktopInput = document.getElementById('globalSearchInput');
+    const mobileInput = document.getElementById('mobileSearchInput');
+    if (desktopInput) desktopInput.value = '';
+    if (mobileInput) mobileInput.value = '';
+    document.querySelectorAll('.search-clear-btn').forEach(b => b.classList.remove('active'));
+
+    const mobileExpandable = document.getElementById('mobileExpandableSearch');
+    if (mobileExpandable) mobileExpandable.classList.remove('open');
+
     openQuickView(productId);
   }
 
@@ -1593,22 +1651,75 @@
      14. Event Listeners & Bootstrapping
      ========================================================================== */
   function initEventListeners() {
-    // Currency Selector
+    // =========================================================================
+    // Mobile Touch Viewport & Zoom Lock Engine
+    // Strictly locks touch pinch-to-zoom and double-tap zoom on mobile devices
+    // while preserving standard desktop window responsiveness.
+    // =========================================================================
+    (function lockViewportAndZoom() {
+      // 1. Block Apple Safari iOS Gesture Events (Pinch-to-zoom on mobile)
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach(evt => {
+        document.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+        }, { passive: false });
+      });
+
+      // 2. Block Multi-Touch Pinch Zoom on touchscreens (2 or more fingers)
+      document.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length > 1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      document.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length > 1) {
+          e.preventDefault();
+        }
+      }, { passive: false });
+
+      // 3. Block Double-Tap Zoom on mobile touch devices
+      let lastTouchEndTime = 0;
+      document.addEventListener('touchend', (e) => {
+        const now = Date.now();
+        if (now - lastTouchEndTime <= 300) {
+          // If not an interactive button or input, prevent double-tap zoom
+          if (!e.target.closest('button, a, input, select, textarea, .category-pill, .stepper-btn')) {
+            e.preventDefault();
+          }
+        }
+        lastTouchEndTime = now;
+      }, { passive: false });
+    })();
+
+    // Currency Selector Synchronization (Desktop Flyout & Mobile Drawer)
+    function handleCurrencyChange(newCurrency) {
+      state.currency = newCurrency;
+      saveCurrency();
+      const currDesktop = document.getElementById('currencySelect');
+      const currMobile = document.getElementById('mobileCurrencySelect');
+      if (currDesktop) currDesktop.value = newCurrency;
+      if (currMobile) currMobile.value = newCurrency;
+      renderProducts();
+      renderCart();
+      renderWishlist();
+      syncPriceSlider();
+      if (state.quickView.product) {
+        openQuickView(state.quickView.product.id);
+      }
+      showToast('Currency Updated', `Displaying all pricing in ${state.currency}.`, 'sky');
+    }
+
     const currencySelect = document.getElementById('currencySelect');
     if (currencySelect) {
       currencySelect.value = state.currency;
-      currencySelect.addEventListener('change', (e) => {
-        state.currency = e.target.value;
-        saveCurrency();
-        renderProducts();
-        renderCart();
-        renderWishlist();
-        syncPriceSlider();
-        if (state.quickView.product) {
-          openQuickView(state.quickView.product.id);
-        }
-        showToast('Currency Updated', `Displaying all pricing in ${state.currency}.`, 'sky');
-      });
+      currencySelect.addEventListener('change', (e) => handleCurrencyChange(e.target.value));
+    }
+
+    const mobileCurrencySelect = document.getElementById('mobileCurrencySelect');
+    if (mobileCurrencySelect) {
+      mobileCurrencySelect.value = state.currency;
+      mobileCurrencySelect.addEventListener('change', (e) => handleCurrencyChange(e.target.value));
     }
 
     // Sticky Header Scroll Shadow
@@ -1618,7 +1729,7 @@
     window.addEventListener('scroll', () => {
       const scrollY = window.scrollY;
       if (header) {
-        header.classList.toggle('scrolled', scrollY > 30);
+        header.classList.toggle('scrolled', scrollY > 20);
       }
       if (backToTopBtn) {
         backToTopBtn.classList.toggle('visible', scrollY > 500);
@@ -1631,34 +1742,48 @@
       });
     }
 
-    // Announcement promo copy shortcut
-    const promoCodeEl = document.getElementById('announcementPromo');
-    if (promoCodeEl) {
-      promoCodeEl.addEventListener('click', () => {
-        navigator.clipboard.writeText('NOBLE20').then(() => {
-          showToast('Code Copied!', 'NOBLE20 copied to clipboard. Apply in bag.', 'amber');
-        });
+    // Mobile Expandable Search Bar Toggle
+    const mobileSearchToggleBtn = document.getElementById('mobileSearchToggleBtn');
+    const mobileExpandableSearch = document.getElementById('mobileExpandableSearch');
+    const mobileSearchInput = document.getElementById('mobileSearchInput');
+
+    if (mobileSearchToggleBtn && mobileExpandableSearch) {
+      mobileSearchToggleBtn.addEventListener('click', () => {
+        const isOpen = mobileExpandableSearch.classList.toggle('open');
+        if (isOpen && mobileSearchInput) {
+          setTimeout(() => mobileSearchInput.focus(), 150);
+        }
       });
     }
 
-    // Drawer triggers
+    // Cart Drawer triggers (Desktop & Mobile)
     const cartTrigger = document.getElementById('cartTriggerBtn');
+    const mobileCartTrigger = document.getElementById('mobileCartTriggerBtn');
     const cartClose = document.getElementById('cartDrawerCloseBtn');
     const cartBackdrop = document.getElementById('cartDrawerBackdrop');
 
     if (cartTrigger) cartTrigger.addEventListener('click', openCartDrawer);
+    if (mobileCartTrigger) mobileCartTrigger.addEventListener('click', openCartDrawer);
     if (cartClose) cartClose.addEventListener('click', closeCartDrawer);
     if (cartBackdrop) cartBackdrop.addEventListener('click', closeCartDrawer);
 
+    // Wishlist Drawer triggers (Desktop, Drawer, Header)
     const wishlistTrigger = document.getElementById('wishlistTriggerBtn');
+    const mobileDrawerSaved = document.getElementById('mobileDrawerWishlistBtn');
     const wishlistClose = document.getElementById('wishlistDrawerCloseBtn');
     const wishlistBackdrop = document.getElementById('wishlistDrawerBackdrop');
 
     if (wishlistTrigger) wishlistTrigger.addEventListener('click', openWishlistDrawer);
+    if (mobileDrawerSaved) {
+      mobileDrawerSaved.addEventListener('click', () => {
+        closeMobileNav();
+        openWishlistDrawer();
+      });
+    }
     if (wishlistClose) wishlistClose.addEventListener('click', closeWishlistDrawer);
     if (wishlistBackdrop) wishlistBackdrop.addEventListener('click', closeWishlistDrawer);
 
-    // Mobile nav triggers
+    // Mobile nav drawer triggers
     const mobileNavToggle = document.getElementById('mobileNavToggle');
     const mobileNavClose = document.getElementById('mobileNavCloseBtn');
     const mobileNavBackdrop = document.getElementById('mobileNavBackdrop');
@@ -1667,8 +1792,24 @@
     if (mobileNavClose) mobileNavClose.addEventListener('click', closeMobileNav);
     if (mobileNavBackdrop) mobileNavBackdrop.addEventListener('click', closeMobileNav);
 
-    // Mobile links click to filter category
-    document.querySelectorAll('.mobile-nav-link, .nav-link').forEach(link => {
+    // Mobile Drawer Accordions
+    document.querySelectorAll('.mobile-accordion-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const parentGroup = trigger.closest('.mobile-accordion-group');
+        if (parentGroup) {
+          const isCurrentlyOpen = parentGroup.classList.contains('open');
+          // Close other accordion groups for clean UX
+          document.querySelectorAll('.mobile-accordion-group').forEach(g => {
+            if (g !== parentGroup) g.classList.remove('open');
+          });
+          parentGroup.classList.toggle('open', !isCurrentlyOpen);
+          trigger.setAttribute('aria-expanded', String(!isCurrentlyOpen));
+        }
+      });
+    });
+
+    // Mobile links & sublinks click to filter category
+    document.querySelectorAll('.mobile-nav-link, .mobile-sublink, .desktop-cat-link, .dropdown-link, .promo-card-action, .footer-chip-pill').forEach(link => {
       link.addEventListener('click', (e) => {
         const cat = link.dataset.category;
         if (cat) {
@@ -1680,9 +1821,39 @@
           syncCategoryCheckboxes();
           renderProducts();
           closeMobileNav();
+          const catalogEl = document.getElementById('catalog');
+          if (catalogEl) {
+            catalogEl.scrollIntoView({ behavior: 'smooth' });
+          }
         }
       });
     });
+
+    // Mobile Footer Accordion Rows
+    document.querySelectorAll('.footer-accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        if (window.innerWidth < 1024) {
+          const parentCol = header.closest('.footer-col-accordion');
+          if (parentCol) {
+            const isOpen = parentCol.classList.contains('open');
+            parentCol.classList.toggle('open', !isOpen);
+            header.setAttribute('aria-expanded', String(!isOpen));
+          }
+        }
+      });
+    });
+
+    // Persistent Floating Live Concierge Button
+    const floatingConciergeBtn = document.getElementById('floatingConciergeBtn');
+    if (floatingConciergeBtn) {
+      floatingConciergeBtn.addEventListener('click', () => {
+        showToast(
+          'Live Concierge Connected',
+          'Acoustic & gear specialists available 24/7. Live line: +1 (800) 662-5367 or email vip@noblequalitystore.io',
+          'sky'
+        );
+      });
+    }
 
     // Quick categories pills
     const pills = document.querySelectorAll('.category-pill');
