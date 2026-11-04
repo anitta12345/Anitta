@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Noble Quality Store - Engineered Elegance. Discover curated precision tech, minimalist apparel, and artisan lifestyle essentials.">
+  <meta name="keywords" content="luxury tech, audio, minimalist fashion, everyday carry, premium lifestyle">
+  <title>NOBLE QUALITY STORE | Modern Engineered Lifestyle & Tech</title>
+  
+  <!-- Preconnect and Google Fonts (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Primary CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- =========================================================================
+       1. Top Announcement Bar
+       ========================================================================= -->
+  <div class="announcement-bar" role="region" aria-label="Announcement">
+    <div class="announcement-content">
+      <span class="announcement-badge">Exclusive Drop</span>
+      <span>Seasonal Glow: Use code <strong class="announcement-code" id="announcementPromo" title="Click to copy">NOBLE20</strong> for 20% off all orders over ₹6,000! Free worldwide shipping over ₹7,999.</span>
+    </div>
+    <div class="topbar-actions">
+      <div class="currency-selector-wrapper">
+        <label for="currencySelect">Currency:</label>
+        <select id="currencySelect" class="currency-select" aria-label="Select Currency">
+          <option value="INR" selected>INR (₹)</option>
+          <option value="USD">USD ($)</option>
+          <option value="EUR">EUR (€)</option>
+          <option value="GBP">GBP (£)</option>
+          <option value="JPY">JPY (¥)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       2. Sticky Header & Navigation
+       ========================================================================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <!-- Brand Logo -->
+      <a href="#" class="brand-logo" aria-label="Noble Quality Store Homepage">
+        <div class="logo-symbol">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 17 12 22 22 17"></polyline>
+            <polyline points="2 12 12 17 22 12"></polyline>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">NOBLE<span>.</span></span>
+          <span class="logo-subtitle">QUALITY STORE</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-menu" aria-label="Main Navigation">
+        <a href="#catalog" class="nav-link active" data-category="all">Shop All</a>
+        <a href="#catalog" class="nav-link" data-category="Audio">Audio & Gear</a>
+        <a href="#catalog" class="nav-link" data-category="Workspace">Workspace</a>
+        <a href="#catalog" class="nav-link" data-category="Apparel">Apparel</a>
+        <a href="#catalog" class="nav-link" data-category="Travel">Travel & Carry <span class="nav-badge-deal">HOT</span></a>
+      </nav>
+
+      <!-- Live Search Bar -->
+      <div class="header-search-wrapper">
+        <div class="search-input-box">
+          <span class="search-icon-prefix">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input type="search" id="globalSearchInput" placeholder="Search curated products, gear, apparel..." autocomplete="off" aria-label="Search Catalog">
+          <button class="search-clear-btn" id="searchClearBtn" aria-label="Clear search input">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <!-- Live Autocomplete Dropdown -->
+        <div class="search-autocomplete-dropdown" id="searchAutocompleteDropdown">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <!-- Utility Actions (Filters, Wishlist & Cart & Hamburger) -->
+      <div class="header-actions">
+        <!-- Navigation Filter Toggle Button -->
+        <button class="nav-filter-btn" id="navFilterBtn" aria-label="Toggle Catalog Filters" title="Toggle Filters">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          <span>Filters</span>
+          <span class="filter-toggle-arrow">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </span>
+        </button>
+
+        <!-- Wishlist Button -->
+        <button class="action-btn" id="wishlistTriggerBtn" aria-label="Open Wishlist Drawer" title="View Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="action-badge" id="wishlistBadgeCount">0</span>
+        </button>
+
+        <!-- Cart Drawer Button -->
+        <button class="cart-btn-wrapper" id="cartTriggerBtn" aria-label="Open Shopping Cart Drawer" title="View Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="action-badge" id="cartBadgeCount">0</span>
+          <span class="cart-btn-total" id="cartHeaderTotal">$0.00</span>
+        </button>
+
+        <!-- Mobile Hamburger -->
+        <button class="action-btn hamburger-btn" id="mobileNavToggle" aria-label="Toggle mobile menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       3. Mobile Slide-Over Navigation
+       ========================================================================= -->
+  <div class="drawer-backdrop" id="mobileNavBackdrop"></div>
+  <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation Drawer">
+    <div class="mobile-nav-header">
+      <div class="logo-title" style="color: #FFF;">NOBLE<span>.</span></div>
+      <button class="drawer-close-btn" id="mobileNavCloseBtn" aria-label="Close menu">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="#catalog" class="mobile-nav-link" id="mobileFilterNavLink" style="color: var(--amber-400);">
+        <span>⚡ Filter Catalog</span>
+        <span>&rarr;</span>
+      </a>
+      <a href="#catalog" class="mobile-nav-link" data-category="all">Shop All <span>&rarr;</span></a>
+      <a href="#catalog" class="mobile-nav-link" data-category="Audio">Audio & Gear <span>&rarr;</span></a>
+      <a href="#catalog" class="mobile-nav-link" data-category="Workspace">Workspace Design <span>&rarr;</span></a>
+      <a href="#catalog" class="mobile-nav-link" data-category="Apparel">Minimalist Apparel <span>&rarr;</span></a>
+      <a href="#catalog" class="mobile-nav-link" data-category="Travel">Travel & Carry <span>&rarr;</span></a>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       4. Main Content Area
+       ========================================================================= -->
+  <main id="mainContent">
+
+    <!-- Hero Section -->
+    <section class="hero-section" aria-label="Hero Showcase">
+      <div class="hero-glow-1"></div>
+      <div class="hero-glow-2"></div>
+      
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-tag">
+            <span class="hero-tag-dot"></span>
+            Spring / Summer 2026 Collection
+          </div>
+          <h1 class="hero-title">
+            Engineered Elegance.<br>
+            <span class="gradient-text">Everyday Mastery.</span>
+          </h1>
+          <p class="hero-description">
+            Discover precision-crafted audio components, architecturally inspired workspaces, and modular carry gear forged from aerospace titanium and sustainable merino wool.
+          </p>
+          <div class="hero-ctas">
+            <a href="#catalog" class="btn btn-primary-amber" id="heroShopBtn">
+              Explore Collection
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <button class="btn btn-outline-sky" id="heroLearnMoreBtn">
+              View Lookbook & Tech Specs
+            </button>
+          </div>
+          
+          <div class="hero-stats">
+            <div class="hero-stat-item">
+              <span class="hero-stat-value">99.8%</span>
+              <span class="hero-stat-label">Customer Satisfaction</span>
+            </div>
+            <div class="hero-stat-item">
+              <span class="hero-stat-value">2-Year</span>
+              <span class="hero-stat-label">Unconditional Warranty</span>
+            </div>
+            <div class="hero-stat-item">
+              <span class="hero-stat-value">Carbon 0</span>
+              <span class="hero-stat-label">Net Negative Certified</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Showcase Card -->
+        <div class="hero-visual-card">
+          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80" 
+               alt="Noble Apex Studio ANC Wireless Headphones" 
+               class="hero-visual-img"
+               id="heroShowcaseImage">
+          <div class="hero-floating-pill">
+            <div>
+              <div style="font-size: 0.75rem; color: #94A3B8; text-transform: uppercase; font-weight: 700;">Spotlight Featured</div>
+              <div style="font-weight: 700; font-size: 0.95rem;">Noble Apex Studio ANC</div>
+            </div>
+            <div class="pill-price" id="heroSpotlightPrice">₹29,490</div>
+            <button class="btn btn-primary-amber" style="padding: 0.45rem 0.9rem; font-size: 0.75rem;" onclick="app.openQuickView(1)">
+              Quick View
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Highlights Bar -->
+    <section class="trust-bar" aria-label="Customer Guarantees">
+      <div class="container trust-grid">
+        <div class="trust-item">
+          <div class="trust-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+          </div>
+          <div>
+            <div class="trust-title">Free Worldwide Shipping</div>
+            <div class="trust-desc" id="trustShippingDesc">Complimentary express shipping over ₹7,999</div>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="trust-title">2-Year Full Coverage</div>
+            <div class="trust-desc">Guaranteed replacement protection</div>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="trust-title">30-Day Risk-Free Trial</div>
+            <div class="trust-desc">Hassle-free pre-paid returns</div>
+          </div>
+        </div>
+
+        <div class="trust-item">
+          <div class="trust-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="trust-title">24/7 Concierge Support</div>
+            <div class="trust-desc">Live audio & product specialists</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Pills Quick Navigation -->
+    <section class="quick-categories-section">
+      <div class="container">
+        <div class="quick-category-pills" id="quickCategoryPills" role="tablist">
+          <button class="category-pill active" data-category="all" role="tab" aria-selected="true">
+            <span>✨ All Curated</span>
+            <span class="pill-count" id="countAll">12</span>
+          </button>
+          <button class="category-pill" data-category="Audio" role="tab" aria-selected="false">
+            <span>🎧 Audio & Gear</span>
+            <span class="pill-count" id="countAudio">3</span>
+          </button>
+          <button class="category-pill" data-category="Workspace" role="tab" aria-selected="false">
+            <span>🖥️ Workspace</span>
+            <span class="pill-count" id="countWorkspace">3</span>
+          </button>
+          <button class="category-pill" data-category="Apparel" role="tab" aria-selected="false">
+            <span>🧥 Apparel</span>
+            <span class="pill-count" id="countApparel">3</span>
+          </button>
+          <button class="category-pill" data-category="Travel" role="tab" aria-selected="false">
+            <span>🎒 Travel & EDC</span>
+            <span class="pill-count" id="countTravel">3</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         5. Product Catalog & Advanced Filtering
+         ======================================================================= -->
+    <section class="catalog-section" id="catalog" aria-label="Product Catalog">
+      <div class="container catalog-layout" id="catalogLayout">
+        
+        <!-- Sidebar Filter (Desktop & Mobile Drawer) -->
+        <aside class="filter-sidebar" id="filterSidebar" aria-label="Catalog Filters">
+          <div class="filter-header">
+            <h2 class="filter-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="21" x2="4" y2="14"></line>
+                <line x1="4" y1="10" x2="4" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12" y2="3"></line>
+                <line x1="20" y1="21" x2="20" y2="16"></line>
+                <line x1="20" y1="12" x2="20" y2="3"></line>
+                <line x1="1" y1="14" x2="7" y2="14"></line>
+                <line x1="9" y1="8" x2="15" y2="8"></line>
+                <line x1="17" y1="16" x2="23" y2="16"></line>
+              </svg>
+              Filter Products
+            </h2>
+            <div class="filter-header-actions">
+              <button class="filter-reset-btn" id="resetFiltersBtn">Reset</button>
+              <!-- Hide Arrow Button -->
+              <button class="filter-hide-btn" id="hideFilterBtn" aria-label="Hide Filter Section" title="Hide Filters">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+                <span>Hide</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Filter: Search inside Catalog -->
+          <div class="filter-group">
+            <div class="filter-group-title">Filter by Keyword</div>
+            <input type="text" id="catalogSearchInput" placeholder="e.g. titanium, wool, anc..." aria-label="Filter by keyword">
+          </div>
+
+          <!-- Filter: Categories -->
+          <div class="filter-group">
+            <div class="filter-group-title">Categories</div>
+            <div class="filter-options-list" id="categoryCheckboxes">
+              <label class="filter-checkbox-label">
+                <div class="filter-checkbox-left">
+                  <input type="checkbox" value="Audio" class="category-filter-checkbox" checked>
+                  <span>Audio & Gear</span>
+                </div>
+                <span class="pill-count">3</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <div class="filter-checkbox-left">
+                  <input type="checkbox" value="Workspace" class="category-filter-checkbox" checked>
+                  <span>Workspace</span>
+                </div>
+                <span class="pill-count">3</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <div class="filter-checkbox-left">
+                  <input type="checkbox" value="Apparel" class="category-filter-checkbox" checked>
+                  <span>Apparel</span>
+                </div>
+                <span class="pill-count">3</span>
+              </label>
+              <label class="filter-checkbox-label">
+                <div class="filter-checkbox-left">
+                  <input type="checkbox" value="Travel" class="category-filter-checkbox" checked>
+                  <span>Travel & EDC</span>
+                </div>
+                <span class="pill-count">3</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Filter: Price Range Slider -->
+          <div class="filter-group">
+            <div class="filter-group-title">
+              <span>Max Price</span>
+              <span class="price-current-tag" id="priceCurrentDisplay">₹42,250</span>
+            </div>
+            <div class="price-slider-box">
+              <input type="range" id="priceRangeSlider" min="20" max="500" step="10" value="500" class="price-range-input" aria-label="Maximum Price">
+              <div class="price-values-display">
+                <span id="priceMinDisplay">₹1,690</span>
+                <span id="priceMaxDisplay">₹42,250</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter: Color Swatches -->
+          <div class="filter-group">
+            <div class="filter-group-title">Colorway</div>
+            <div class="color-swatches-grid" id="colorFilterGrid">
+              <button class="color-swatch-btn" data-color="all" title="All Colors" style="background: linear-gradient(135deg, #000 0%, #fff 100%);"></button>
+              <button class="color-swatch-btn" data-color="Black" title="Matte Black" style="background-color: #0F172A;"></button>
+              <button class="color-swatch-btn" data-color="Silver" title="Anodized Silver" style="background-color: #CBD5E1;"></button>
+              <button class="color-swatch-btn" data-color="Navy" title="Midnight Navy" style="background-color: #1E3A8A;"></button>
+              <button class="color-swatch-btn" data-color="Sage" title="Sage Green" style="background-color: #64748B;"></button>
+              <button class="color-swatch-btn" data-color="Tan" title="Camel / Saddle Tan" style="background-color: #B45309;"></button>
+              <button class="color-swatch-btn" data-color="Amber" title="Solar Amber" style="background-color: #F59E0B;"></button>
+            </div>
+          </div>
+
+          <!-- Filter: Star Rating -->
+          <div class="filter-group">
+            <div class="filter-group-title">Minimum Rating</div>
+            <div class="filter-options-list">
+              <label class="rating-filter-item">
+                <input type="radio" name="ratingFilter" value="0" checked>
+                <span>All Ratings</span>
+              </label>
+              <label class="rating-filter-item">
+                <input type="radio" name="ratingFilter" value="4.8">
+                <span class="stars">★★★★★</span>
+                <span>4.8 & above</span>
+              </label>
+              <label class="rating-filter-item">
+                <input type="radio" name="ratingFilter" value="4.5">
+                <span class="stars">★★★★☆</span>
+                <span>4.5 & above</span>
+              </label>
+              <label class="rating-filter-item">
+                <input type="radio" name="ratingFilter" value="4.0">
+                <span class="stars">★★★★☆</span>
+                <span>4.0 & above</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Filter: In Stock Only Toggle -->
+          <div class="filter-group">
+            <label class="toggle-switch-label">
+              <span style="font-size: 0.875rem; font-weight: 700;">In Stock Only</span>
+              <div class="toggle-switch">
+                <input type="checkbox" id="inStockToggle">
+                <span class="slider-track"></span>
+              </div>
+            </label>
+          </div>
+        </aside>
+
+        <!-- Catalog Main Stream -->
+        <div class="catalog-main">
+          
+          <!-- Catalog Toolbar -->
+          <div class="catalog-toolbar">
+            <div class="catalog-count-text" id="catalogCountText">
+              Showing <strong>12</strong> of <strong>12</strong> items
+            </div>
+
+            <!-- Mobile Filter Trigger -->
+            <button class="mobile-filter-trigger" id="mobileFilterTrigger">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+              </svg>
+              Filter & Sort
+            </button>
+
+            <!-- Sorting & View Controls -->
+            <div class="catalog-controls-right">
+              <div class="sort-select-wrapper">
+                <label for="catalogSortSelect">Sort By:</label>
+                <select id="catalogSortSelect" class="sort-select">
+                  <option value="featured">Featured Curations</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="rating">Highest Rated</option>
+                  <option value="newest">Newest Drops</option>
+                </select>
+              </div>
+
+              <!-- View Layout Switcher -->
+              <div class="view-layout-toggle" role="group" aria-label="Layout View">
+                <button class="view-btn active" id="viewGridBtn" aria-label="Grid layout" title="Grid View">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                  </svg>
+                </button>
+                <button class="view-btn" id="viewListBtn" aria-label="List layout" title="List View">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="8" y1="6" x2="21" y2="6"></line>
+                    <line x1="8" y1="12" x2="21" y2="12"></line>
+                    <line x1="8" y1="18" x2="21" y2="18"></line>
+                    <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                    <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                    <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Filter Tags Display -->
+          <div class="active-filters-bar" id="activeFiltersBar"></div>
+
+          <!-- Product Cards Grid Container -->
+          <div class="products-grid" id="productsGrid" aria-live="polite">
+            <!-- Dynamic Cards Injected via JS -->
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       6. Slide-Out Shopping Cart Drawer
+       ========================================================================= -->
+  <div class="drawer-backdrop" id="cartDrawerBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <!-- Header -->
+    <div class="cart-drawer-header">
+      <h2 class="cart-drawer-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        Your Bag (<span id="cartDrawerCount">0</span>)
+      </h2>
+      <button class="drawer-close-btn" id="cartDrawerCloseBtn" aria-label="Close cart">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Free Shipping Progress Meter -->
+    <div class="free-shipping-meter">
+      <div class="shipping-progress-text" id="shippingProgressText">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="1" y="3" width="15" height="13"></rect>
+          <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+        </svg>
+        <span id="shippingMeterMessage">Add $99.00 more for Free Worldwide Shipping</span>
+      </div>
+      <div class="shipping-progress-bar-bg">
+        <div class="shipping-progress-bar-fill" id="shippingProgressBarFill" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Cart Line Items -->
+    <div class="cart-drawer-items" id="cartDrawerItems">
+      <!-- Items dynamically populated via JS -->
+    </div>
+
+    <!-- Cart Footer & Calculation -->
+    <div class="cart-drawer-footer" id="cartDrawerFooter">
+      <!-- Promo Code Form -->
+      <div class="promo-code-box" id="promoCodeBox">
+        <input type="text" id="promoCodeInput" placeholder="Promo code (NOBLE20)" class="promo-code-input" aria-label="Promo code">
+        <button class="promo-code-apply-btn" id="promoApplyBtn">Apply</button>
+      </div>
+      <div id="promoAppliedTag" class="promo-applied-badge" style="display: none;">
+        <span>Promo applied: <strong id="appliedPromoCodeName"></strong></span>
+        <button id="removePromoBtn" style="color: inherit; font-size: 0.9rem;">&times;</button>
+      </div>
+
+      <!-- Price Breakdown -->
+      <div class="cart-summary-lines">
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <span id="cartSummarySubtotal">$0.00</span>
+        </div>
+        <div class="cart-summary-row" id="cartSummaryDiscountRow" style="display: none; color: var(--emerald-600);">
+          <span>Promo Discount</span>
+          <span id="cartSummaryDiscount">-$0.00</span>
+        </div>
+        <div class="cart-summary-row">
+          <span>Estimated Shipping</span>
+          <span id="cartSummaryShipping">Calculated</span>
+        </div>
+        <div class="cart-summary-row">
+          <span>Estimated Tax (8%)</span>
+          <span id="cartSummaryTax">$0.00</span>
+        </div>
+        <div class="cart-summary-row total-row">
+          <span>Estimated Total</span>
+          <span id="cartSummaryTotal">$0.00</span>
+        </div>
+      </div>
+
+      <!-- Checkout Button -->
+      <button class="checkout-btn" id="checkoutBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <span>Proceed to Secure Checkout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       7. Slide-Out Wishlist Drawer
+       ========================================================================= -->
+  <div class="drawer-backdrop" id="wishlistDrawerBackdrop"></div>
+  <aside class="wishlist-drawer" id="wishlistDrawer" aria-label="Saved Wishlist Items">
+    <div class="cart-drawer-header">
+      <h2 class="cart-drawer-title">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+        </svg>
+        Saved Wishlist (<span id="wishlistDrawerCount">0</span>)
+      </h2>
+      <button class="drawer-close-btn" id="wishlistDrawerCloseBtn" aria-label="Close wishlist">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="wishlist-drawer-items" id="wishlistDrawerItems">
+      <!-- Injected via JS -->
+    </div>
+  </aside>
+
+  <!-- =========================================================================
+       8. Product Quick View Modal
+       ========================================================================= -->
+  <div class="modal-overlay" id="quickViewModalOverlay" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle">
+    <div class="quickview-modal-content">
+      <button class="modal-close-btn" id="quickViewCloseBtn" aria-label="Close modal">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="quickview-grid">
+        <!-- Gallery -->
+        <div class="modal-gallery">
+          <div class="modal-gallery-main">
+            <img src="" alt="" id="quickViewMainImg">
+          </div>
+          <div class="modal-gallery-thumbs" id="quickViewThumbs">
+            <!-- Thumbs populated via JS -->
+          </div>
+        </div>
+
+        <!-- Details -->
+        <div class="modal-info">
+          <span class="modal-category-badge" id="quickViewCategory">Audio</span>
+          <h2 class="modal-title" id="quickViewTitle">Product Name</h2>
+          
+          <div class="modal-rating-row">
+            <div class="modal-stars" id="quickViewStars">★★★★★</div>
+            <span class="modal-review-count" id="quickViewReviewCount">(128 customer reviews)</span>
+            <span class="modal-stock-badge" id="quickViewStockBadge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              In Stock & Ready to Ship
+            </span>
+          </div>
+
+          <div class="modal-price-row">
+            <span class="modal-price-current" id="quickViewPriceCurrent">$249.00</span>
+            <span class="modal-price-original" id="quickViewPriceOriginal">$299.00</span>
+            <span class="modal-discount-tag" id="quickViewDiscountTag">SAVE 20%</span>
+          </div>
+
+          <!-- Variants -->
+          <div class="modal-variant-section">
+            <div class="variant-label">
+              Selected Colorway: <span id="quickViewSelectedColorName">Matte Black</span>
+            </div>
+            <div class="variant-colors" id="quickViewColors">
+              <!-- Colors injected via JS -->
+            </div>
+
+            <div class="variant-label" style="margin-top: 0.5rem;">
+              Select Size / Edition: <span id="quickViewSelectedSizeName">Standard</span>
+            </div>
+            <div class="variant-sizes" id="quickViewSizes">
+              <!-- Sizes injected via JS -->
+            </div>
+          </div>
+
+          <!-- Quantity and Action Buttons -->
+          <div class="modal-actions-row">
+            <div class="quantity-stepper modal-qty-stepper">
+              <button class="stepper-btn" id="modalQtyMinus">&minus;</button>
+              <span class="stepper-count" id="modalQtyValue">1</span>
+              <button class="stepper-btn" id="modalQtyPlus">&plus;</button>
+            </div>
+            
+            <button class="btn modal-add-cart-btn" id="modalAddToCartBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+              </svg>
+              Add to Bag
+            </button>
+
+            <button class="modal-wishlist-toggle" id="modalWishlistToggleBtn" aria-label="Toggle Wishlist">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Tabbed Info -->
+          <div class="modal-tabs">
+            <div class="modal-tabs-nav">
+              <button class="tab-btn active" data-tab="tabOverview">Overview</button>
+              <button class="tab-btn" data-tab="tabSpecs">Tech Specs</button>
+              <button class="tab-btn" data-tab="tabShipping">Shipping & Returns</button>
+            </div>
+            <div class="tab-panel active" id="tabOverview">
+              <p id="quickViewDescription">Detailed description goes here.</p>
+            </div>
+            <div class="tab-panel" id="tabSpecs">
+              <ul id="quickViewSpecsList" style="list-style: disc; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem;">
+                <!-- Specs injected -->
+              </ul>
+            </div>
+            <div class="tab-panel" id="tabShipping">
+              <p>Free standard and express worldwide delivery on all orders over $99. Backed by our signature 30-day trial and 2-year warranty with instant replacement.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       9. Checkout Simulation Modal
+       ========================================================================= -->
+  <div class="modal-overlay" id="checkoutModalOverlay" role="dialog" aria-modal="true">
+    <div class="checkout-modal-content">
+      <div class="checkout-success-icon">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+      <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem;">Order Placed Successfully!</h2>
+      <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.5rem;">
+        Thank you for choosing Noble Quality Store. Order confirmation <strong>#NQS-982410</strong> and express dispatch tracking have been transmitted to your email.
+      </p>
+      <div style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius-lg); margin-bottom: 1.5rem; text-align: left; font-size: 0.85rem;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
+          <span style="color: var(--text-muted);">Total Paid:</span>
+          <strong id="checkoutModalTotalPaid" style="color: var(--amber-600);">$0.00</strong>
+        </div>
+        <div style="display: flex; justify-content: space-between;">
+          <span style="color: var(--text-muted);">Estimated Delivery:</span>
+          <strong>2 - 3 Business Days (Express Air)</strong>
+        </div>
+      </div>
+      <button class="btn btn-primary-amber" style="width: 100%;" id="checkoutModalCloseBtn">
+        Continue Exploring
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       10. Toast Notification System
+       ========================================================================= -->
+  <div class="toast-container" id="toastContainer" aria-live="assertive"></div>
+
+  <!-- =========================================================================
+       11. Back to Top Floating Button
+       ========================================================================= -->
+  <button class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top" title="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
+
+  <!-- =========================================================================
+       12. Multi-Column Dark Footer
+       ========================================================================= -->
+  <footer class="site-footer">
+    <!-- Newsletter Bar -->
+    <div class="footer-newsletter-section">
+      <div class="container">
+        <div class="newsletter-box">
+          <div class="newsletter-text">
+            <h3>Join the Noble Collective</h3>
+            <p>Receive private invitations to seasonal drops, architectural archives, and 15% off your maiden order.</p>
+          </div>
+          <form class="newsletter-form" id="newsletterForm" novalidate action="javascript:void(0);">
+            <input type="email" 
+                   id="newsletterEmail" 
+                   name="email" 
+                   autocomplete="email" 
+                   class="newsletter-input" 
+                   placeholder="Enter your email address" 
+                   required 
+                   aria-label="Email address for newsletter"
+                   autocapitalize="off"
+                   spellcheck="false">
+            <button type="submit" class="newsletter-btn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Footer Links -->
+    <div class="footer-links-section">
+      <div class="container footer-grid">
+        
+        <div class="footer-brand-info">
+          <a href="#" class="brand-logo" style="text-decoration: none;">
+            <div class="logo-symbol">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <div class="logo-text">
+              <span class="logo-title">NOBLE<span>.</span></span>
+              <span class="logo-subtitle">QUALITY STORE</span>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            Precision industrial design meets acoustic purity and enduring textiles. Crafted without compromise for discerning tastemakers worldwide.
+          </p>
+          <div class="footer-socials">
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Twitter">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+            </a>
+            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect x="2" y="9" width="4" height="12"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-column-title">Curated Collections</h4>
+          <ul class="footer-links-list">
+            <li><a href="#catalog" class="footer-link" data-category="Audio">Acoustic Precision Audio</a></li>
+            <li><a href="#catalog" class="footer-link" data-category="Workspace">Architectural Workspaces</a></li>
+            <li><a href="#catalog" class="footer-link" data-category="Apparel">Technical Merino Apparel</a></li>
+            <li><a href="#catalog" class="footer-link" data-category="Travel">Ballistic Nylon EDC & Travel</a></li>
+            <li><a href="#catalog" class="footer-link" data-category="all">Limited Atelier Editions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-column-title">Client Concierge</h4>
+          <ul class="footer-links-list">
+            <li><a href="#" class="footer-link" onclick="app.showToast('Connecting you with concierge...', 'info'); return false;">Order Status & Tracking</a></li>
+            <li><a href="#" class="footer-link" onclick="app.showToast('Return portal opened.', 'info'); return false;">Complimentary Returns</a></li>
+            <li><a href="#" class="footer-link" onclick="app.showToast('Warranty terms: 2-year full coverage on all hardware.', 'info'); return false;">2-Year Warranty Portal</a></li>
+            <li><a href="#" class="footer-link" onclick="app.showToast('Live audio consultation: support@noblequalitystore.io', 'info'); return false;">Acoustic Consultation</a></li>
+            <li><a href="#" class="footer-link" onclick="app.showToast('Corporate bespoke orders: vip@noblequalitystore.io', 'info'); return false;">Corporate & Atelier Gifting</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-column-title">Integrity & Policies</h4>
+          <ul class="footer-links-list">
+            <li><a href="#" class="footer-link" onclick="return false;">Carbon-Neutral Commitment</a></li>
+            <li><a href="#" class="footer-link" onclick="return false;">Ethical Material Sourcing</a></li>
+            <li><a href="#" class="footer-link" onclick="return false;">Privacy Rights & Security</a></li>
+            <li><a href="#" class="footer-link" onclick="return false;">Terms of Service</a></li>
+            <li><a href="#" class="footer-link" onclick="return false;">Accessibility Conformance</a></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Copyright & Payment Gateways -->
+    <div class="footer-bottom-bar">
+      <div class="container footer-bottom-inner">
+        <div>
+          &copy; 2026 NOBLE QUALITY STORE Inc. All rights reserved. Designed with pure HTML5, CSS3, & Vanilla JavaScript.
+        </div>
+        <div class="payment-badges">
+          <span class="payment-badge-pill">APPLE PAY</span>
+          <span class="payment-badge-pill">GOOGLE PAY</span>
+          <span class="payment-badge-pill">VISA</span>
+          <span class="payment-badge-pill">MASTERCARD</span>
+          <span class="payment-badge-pill">AMEX</span>
+          <span class="payment-badge-pill">STRIPE SECURE</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modular Vanilla JavaScript Application -->
+  <script src="app.js" defer></script>
+</body>
+</html>
