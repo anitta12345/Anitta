@@ -315,6 +315,44 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // ====================== RESUME AUTO DOWNLOAD ======================
+  document.querySelectorAll('.btn-resume').forEach(btn => {
+    btn.addEventListener('click', async (e) => {
+      if (offcanvasInstance && offcanvasEl.classList.contains('show')) {
+        offcanvasInstance.hide();
+      }
+
+      const fileUrl = btn.getAttribute('href');
+      const fileName = btn.getAttribute('download') || 'Anitta_Maria_Joseph_Resume.pdf';
+
+      if (!fileUrl || fileUrl === '#' || window.location.protocol === 'file:') {
+        return;
+      }
+
+      e.preventDefault();
+      try {
+        const res = await fetch(fileUrl);
+        if (!res.ok) throw new Error('Download failed');
+        const blob = await res.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const tempLink = document.createElement('a');
+        tempLink.href = blobUrl;
+        tempLink.download = fileName;
+        document.body.appendChild(tempLink);
+        tempLink.click();
+        document.body.removeChild(tempLink);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+      } catch {
+        const fallbackLink = document.createElement('a');
+        fallbackLink.href = fileUrl;
+        fallbackLink.download = fileName;
+        document.body.appendChild(fallbackLink);
+        fallbackLink.click();
+        document.body.removeChild(fallbackLink);
+      }
+    });
+  });
+
   // ====================== PAGE LOAD ANIMATION ======================
   document.body.style.opacity = '0';
   document.body.style.transition = 'opacity 0.5s ease';
