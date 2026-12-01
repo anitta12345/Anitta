@@ -50,7 +50,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Close offcanvas on nav link click (mobile)
   const offcanvasEl = document.getElementById('mobileNav');
-  const offcanvasInstance = offcanvasEl ? bootstrap.Offcanvas.getOrCreateInstance(offcanvasEl) : null;
+  const offcanvasInstance = (offcanvasEl && typeof bootstrap !== 'undefined')
+    ? bootstrap.Offcanvas.getOrCreateInstance(offcanvasEl)
+    : null;
 
   navLinks.forEach(link => {
     link.addEventListener('click', () => {
@@ -316,6 +318,27 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // ====================== RESUME AUTO DOWNLOAD ======================
+  function triggerBlobDownload(blob, fileName) {
+    const blobUrl = URL.createObjectURL(blob);
+    const tempLink = document.createElement('a');
+    tempLink.href = blobUrl;
+    tempLink.download = fileName;
+    tempLink.style.display = 'none';
+    document.body.appendChild(tempLink);
+    tempLink.click();
+    document.body.removeChild(tempLink);
+    setTimeout(() => URL.revokeObjectURL(blobUrl), 5000);
+  }
+
+  function base64ToPdfBlob(base64) {
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) {
+      bytes[i] = binary.charCodeAt(i);
+    }
+    return new Blob([bytes], { type: 'application/pdf' });
+  }
+
   document.querySelectorAll('.btn-resume').forEach(btn => {
     btn.addEventListener('click', async (e) => {
       if (offcanvasInstance && offcanvasEl.classList.contains('show')) {
@@ -324,6 +347,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const fileUrl = btn.getAttribute('href');
       const fileName = btn.getAttribute('download') || 'Anitta_Maria_Joseph_Resume.pdf';
+
+      if (window.RESUME_PDF_BASE64) {
+        e.preventDefault();
+        triggerBlobDownload(base64ToPdfBlob(window.RESUME_PDF_BASE64), fileName);
+        return;
+      }
 
       if (!fileUrl || fileUrl === '#' || window.location.protocol === 'file:') {
         return;
@@ -334,14 +363,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const res = await fetch(fileUrl);
         if (!res.ok) throw new Error('Download failed');
         const blob = await res.blob();
-        const blobUrl = URL.createObjectURL(blob);
-        const tempLink = document.createElement('a');
-        tempLink.href = blobUrl;
-        tempLink.download = fileName;
-        document.body.appendChild(tempLink);
-        tempLink.click();
-        document.body.removeChild(tempLink);
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 1000);
+        triggerBlobDownload(blob, fileName);
       } catch {
         const fallbackLink = document.createElement('a');
         fallbackLink.href = fileUrl;
