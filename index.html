@@ -1,1360 +1,936 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="description" content="Noble Quality Store - Engineered Elegance. Discover curated precision tech, minimalist apparel, and artisan lifestyle essentials.">
-  <meta name="keywords" content="luxury tech, audio, minimalist fashion, everyday carry, premium lifestyle">
-  <title>NOBLE QUALITY STORE | Modern Engineered Lifestyle & Tech</title>
-  
-  <!-- Preconnect and Google Fonts (Inter) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
-  <!-- Primary CSS -->
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Anitta Maria Joseph — Flutter Mobile Developer, Frontend Web Developer & UI/UX Designer. Portfolio showcasing mobile apps, websites, and design work." />
+  <meta name="keywords" content="Flutter, React, Developer, UI/UX Designer, Portfolio, Mobile Apps, Web Development" />
+  <meta name="author" content="Anitta Maria Joseph" />
+  <title>Anitta Maria Joseph | Portfolio</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👩‍💻</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css" />
 </head>
+
 <body>
 
-  <!-- =========================================================================
-       Sticky Site Header (Desktop & Mobile Optimized - ProImprint Inspiration)
-       ========================================================================= -->
-  <header class="site-header" id="siteHeader">
-    <!-- Desktop Primary Navigation Bar (>= 1024px) -->
-    <div class="header-desktop-bar">
-      <div class="container header-desktop-inner">
-        <!-- Brand Logo -->
-        <a href="#" class="brand-logo" aria-label="Noble Quality Store Homepage">
-          <div class="logo-symbol">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-              <polyline points="2 17 12 22 22 17"></polyline>
-              <polyline points="2 12 12 17 22 12"></polyline>
-            </svg>
-          </div>
-          <div class="logo-text">
-            <span class="logo-title">NOBLE<span>.</span></span>
-            <span class="logo-subtitle">QUALITY STORE</span>
-          </div>
+  <!-- ========== BACKGROUND EFFECTS ========== -->
+  <div class="bg-grid-pattern"></div>
+  <div class="ambient-glow ambient-glow-blue"></div>
+  <div class="ambient-glow ambient-glow-yellow"></div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top navbar-portfolio">
+    <div class="container">
+      <!-- Brand -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#hero">
+        <span class="navbar-brand-logo">
+          <span class="navbar-brand-logo-inner"><span class="text-gradient">A</span></span>
+        </span>
+        <span class="fw-bold text-white d-none d-sm-inline">Anitta<span class="text-sky">.</span></span>
+      </a>
+
+      <!-- Mobile toggler -->
+      <button class="navbar-toggler navbar-toggler-custom" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Desktop nav -->
+      <div class="collapse navbar-collapse" id="desktopNav">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="#about" data-section="about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience" data-section="experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects" data-section="projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills" data-section="skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact" data-section="contact">Contact</a></li>
+        </ul>
+        <a href="#" class="btn btn-resume d-none d-lg-inline-flex align-items-center gap-1">
+          ⬇ Resume
         </a>
-
-        <!-- High-Visibility Inline Search Bar with Category Filter (ProImprint.com Layout) -->
-        <div class="desktop-search-container">
-          <div class="desktop-search-input-box">
-            <!-- Category Filter Dropdown -->
-            <div class="search-category-dropdown">
-              <select id="searchCategorySelect" class="search-cat-select" aria-label="Search Category Filter">
-                <option value="all" selected>All Categories</option>
-                <option value="Audio">Audio & Gear</option>
-                <option value="Workspace">Workspace</option>
-                <option value="Apparel">Apparel</option>
-                <option value="Travel">Travel & Carry</option>
-              </select>
-              <svg class="search-select-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </div>
-            
-            <div class="search-divider"></div>
-
-            <!-- Search Text Input -->
-            <div class="search-field-wrapper">
-              <input type="search" id="globalSearchInput" placeholder="Search curated audio, workspace, apparel, SKU..." autocomplete="off" aria-label="Search Catalog">
-              <button class="search-clear-btn" id="searchClearBtn" aria-label="Clear search input">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="18" y1="6" x2="6" y2="18"></line>
-                  <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-              </button>
-            </div>
-
-            <!-- Search Action Button -->
-            <button class="search-submit-btn" id="searchSubmitBtn" aria-label="Execute search">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-              <span class="search-btn-label">Search</span>
-            </button>
-          </div>
-
-          <!-- Live Autocomplete Dropdown -->
-          <div class="search-autocomplete-dropdown" id="searchAutocompleteDropdown">
-            <!-- Populated dynamically via JS -->
-          </div>
-        </div>
-
-        <!-- Desktop Utility Actions (Account, Saved/Favorites, Cart) -->
-        <div class="desktop-utility-actions">
-          <!-- Account Dropdown Trigger -->
-          <div class="utility-item account-dropdown-wrapper">
-            <button class="utility-btn" id="desktopAccountBtn" aria-label="Account Settings & Profile" aria-haspopup="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-              <div class="utility-text-group">
-                <span class="utility-sublabel">Welcome</span>
-                <span class="utility-mainlabel">Account ▾</span>
-              </div>
-            </button>
-            <!-- Account Flyout Menu -->
-            <div class="account-flyout-menu" id="accountFlyoutMenu">
-              <div class="flyout-header">
-                <strong>Noble Client Portal</strong>
-                <span>Atelier membership & concierge</span>
-              </div>
-              <div class="flyout-links">
-                <a href="#" class="flyout-link" onclick="app.showToast('Signing in demo collector...', 'info'); return false;">Sign In / Join Collective</a>
-                <a href="#" class="flyout-link" onclick="app.showToast('Order tracking initiated. Enter invoice ID.', 'info'); return false;">Track Order Status</a>
-                <a href="#" class="flyout-link" onclick="app.openWishlistDrawer(); return false;">Saved Atelier Pieces</a>
-              </div>
-              <div class="flyout-footer">
-                <label for="currencySelect" class="flyout-currency-label">Currency:</label>
-                <select id="currencySelect" class="currency-select-inline" aria-label="Select Currency">
-                  <option value="INR" selected>INR (₹)</option>
-                  <option value="USD">USD ($)</option>
-                  <option value="EUR">EUR (€)</option>
-                  <option value="GBP">GBP (£)</option>
-                  <option value="JPY">JPY (¥)</option>
-                </select>
-              </div>
-            </div>
-          </div>
-
-          <!-- Saved / Favorites (Wishlist) -->
-          <button class="utility-btn" id="wishlistTriggerBtn" aria-label="Open Wishlist Drawer" title="View Saved Items">
-            <div class="utility-icon-box">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-              </svg>
-              <span class="action-badge" id="wishlistBadgeCount">0</span>
-            </div>
-            <div class="utility-text-group">
-              <span class="utility-sublabel">Favorites</span>
-              <span class="utility-mainlabel">Saved</span>
-            </div>
-          </button>
-
-          <!-- Cart Drawer Button -->
-          <button class="utility-btn cart-utility-btn" id="cartTriggerBtn" aria-label="Open Shopping Cart Drawer" title="View Cart">
-            <div class="utility-icon-box">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-                <path d="M16 10a4 4 0 0 1-8 0"></path>
-              </svg>
-              <span class="action-badge" id="cartBadgeCount">0</span>
-            </div>
-            <div class="utility-text-group">
-              <span class="utility-sublabel">Cart</span>
-              <span class="cart-btn-total" id="cartHeaderTotal">$0.00</span>
-            </div>
-          </button>
-        </div>
       </div>
-    </div>
 
-    <!-- Desktop Secondary Category Navigation Bar with Clear Hover Dropdowns (>= 1024px) -->
-    <div class="desktop-category-bar">
-      <div class="container desktop-category-inner">
-        <nav class="desktop-cat-nav" aria-label="Product Categories">
-          <!-- Shop All -->
-          <a href="#catalog" class="desktop-cat-link active" data-category="all">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <rect x="3" y="3" width="7" height="7"></rect>
-              <rect x="14" y="3" width="7" height="7"></rect>
-              <rect x="14" y="14" width="7" height="7"></rect>
-              <rect x="3" y="14" width="7" height="7"></rect>
-            </svg>
-            <span>All Products</span>
-          </a>
-
-          <!-- Audio & Gear Dropdown -->
-          <div class="desktop-dropdown-item">
-            <a href="#catalog" class="desktop-cat-link dropdown-toggle-link" data-category="Audio">
-              <span>Audio & Gear</span>
-              <svg class="dropdown-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </a>
-            <div class="desktop-dropdown-menu">
-              <div class="dropdown-col">
-                <span class="dropdown-heading">Acoustic Precision</span>
-                <a href="#catalog" class="dropdown-link" data-category="Audio" data-subcategory="headphones">Studio Headphones</a>
-                <a href="#catalog" class="dropdown-link" data-category="Audio" data-subcategory="earbuds">ANC Wireless Earbuds</a>
-                <a href="#catalog" class="dropdown-link" data-category="Audio" data-subcategory="monitors">Audiophile In-Ear Monitors</a>
-              </div>
-              <div class="dropdown-col">
-                <span class="dropdown-heading">DACs & Audio Tech</span>
-                <a href="#catalog" class="dropdown-link" data-category="Audio" data-subcategory="dac">Desktop Amplifiers & DACs</a>
-                <a href="#catalog" class="dropdown-link" data-category="Audio" data-subcategory="cables">Braided Audiophile Cables</a>
-                <a href="#catalog" class="dropdown-link" data-category="Audio" data-subcategory="cases">Machined Headphone Stands</a>
-              </div>
-              <div class="dropdown-promo-card">
-                <span class="promo-card-tag">Featured Audio</span>
-                <strong class="promo-card-title">Apex Studio ANC</strong>
-                <p class="promo-card-desc">Aerospace titanium housing with 40mm planar beryllium drivers.</p>
-                <a href="#catalog" class="promo-card-action" data-category="Audio">View Audio Gear &rarr;</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Workspace Design Dropdown -->
-          <div class="desktop-dropdown-item">
-            <a href="#catalog" class="desktop-cat-link dropdown-toggle-link" data-category="Workspace">
-              <span>Workspace</span>
-              <svg class="dropdown-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </a>
-            <div class="desktop-dropdown-menu">
-              <div class="dropdown-col">
-                <span class="dropdown-heading">Architecture & Ergonomics</span>
-                <a href="#catalog" class="dropdown-link" data-category="Workspace" data-subcategory="keyboards">Mechanical Keyboards</a>
-                <a href="#catalog" class="dropdown-link" data-category="Workspace" data-subcategory="seating">Ergonomic Mesh Seating</a>
-                <a href="#catalog" class="dropdown-link" data-category="Workspace" data-subcategory="arms">Articulating Monitor Arms</a>
-              </div>
-              <div class="dropdown-col">
-                <span class="dropdown-heading">Desk Surfaces & EDC</span>
-                <a href="#catalog" class="dropdown-link" data-category="Workspace" data-subcategory="deskmats">Full-Grain Leather Mats</a>
-                <a href="#catalog" class="dropdown-link" data-category="Workspace" data-subcategory="organizers">Solid Walnut Racks</a>
-                <a href="#catalog" class="dropdown-link" data-category="Workspace" data-subcategory="cableblocks">Magnetic Cable Blocks</a>
-              </div>
-              <div class="dropdown-promo-card">
-                <span class="promo-card-tag">Desk Setup</span>
-                <strong class="promo-card-title">Nordic Birch Deck</strong>
-                <p class="promo-card-desc">Architectural riser crafted from sustainable Baltic birch ply.</p>
-                <a href="#catalog" class="promo-card-action" data-category="Workspace">Shop Workspace &rarr;</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Minimalist Apparel Dropdown -->
-          <div class="desktop-dropdown-item">
-            <a href="#catalog" class="desktop-cat-link dropdown-toggle-link" data-category="Apparel">
-              <span>Apparel</span>
-              <svg class="dropdown-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </a>
-            <div class="desktop-dropdown-menu">
-              <div class="dropdown-col">
-                <span class="dropdown-heading">Natural Performance</span>
-                <a href="#catalog" class="dropdown-link" data-category="Apparel" data-subcategory="tees">100% Merino Wool Tees</a>
-                <a href="#catalog" class="dropdown-link" data-category="Apparel" data-subcategory="hoodies">Heavyweight Loopback Hoodies</a>
-                <a href="#catalog" class="dropdown-link" data-category="Apparel" data-subcategory="trousers">Technical Commuter Trousers</a>
-              </div>
-              <div class="dropdown-col">
-                <span class="dropdown-heading">Weather Defense</span>
-                <a href="#catalog" class="dropdown-link" data-category="Apparel" data-subcategory="outerwear">3-Layer Waterproof Shells</a>
-                <a href="#catalog" class="dropdown-link" data-category="Apparel" data-subcategory="caps">Water-Repellent Atelier Caps</a>
-                <a href="#catalog" class="dropdown-link" data-category="Apparel" data-subcategory="socks">Cushioned Merino Socks</a>
-              </div>
-              <div class="dropdown-promo-card">
-                <span class="promo-card-tag">Natural Tech</span>
-                <strong class="promo-card-title">Pure Merino Line</strong>
-                <p class="promo-card-desc">Non-mulesed superfine 17.5-micron Australian merino wool.</p>
-                <a href="#catalog" class="promo-card-action" data-category="Apparel">Explore Apparel &rarr;</a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Travel & Carry Dropdown -->
-          <div class="desktop-dropdown-item">
-            <a href="#catalog" class="desktop-cat-link dropdown-toggle-link" data-category="Travel">
-              <span>Travel & Carry</span>
-              <span class="nav-badge-deal">HOT</span>
-              <svg class="dropdown-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </a>
-            <div class="desktop-dropdown-menu">
-              <div class="dropdown-col">
-                <span class="dropdown-heading">Modular Luggage</span>
-                <a href="#catalog" class="dropdown-link" data-category="Travel" data-subcategory="backpacks">Ballistic Nylon 28L Packs</a>
-                <a href="#catalog" class="dropdown-link" data-category="Travel" data-subcategory="slings">Quick-Draw Crossbody Slings</a>
-                <a href="#catalog" class="dropdown-link" data-category="Travel" data-subcategory="duffels">Overnight Weatherproof Duffels</a>
-              </div>
-              <div class="dropdown-col">
-                <span class="dropdown-heading">Modular Travel Accessories</span>
-                <a href="#catalog" class="dropdown-link" data-category="Travel" data-subcategory="pouches">Origami Tech Cable Pouches</a>
-                <a href="#catalog" class="dropdown-link" data-category="Travel" data-subcategory="wallets">RFID Blocking Passports</a>
-                <a href="#catalog" class="dropdown-link" data-category="Travel" data-subcategory="fidlock">Fidlock Magnetic Key Clips</a>
-              </div>
-              <div class="dropdown-promo-card">
-                <span class="promo-card-tag">EDC Proven</span>
-                <strong class="promo-card-title">Voyager Ballistic 28L</strong>
-                <p class="promo-card-desc">1680D Cordura ballistic fabric with waterproof YKK AquaGuard.</p>
-                <a href="#catalog" class="promo-card-action" data-category="Travel">Shop Travel Gear &rarr;</a>
-              </div>
-            </div>
-          </div>
-        </nav>
-
-        <!-- Right Quick Promo / Filter Button -->
-        <div class="desktop-subnav-right">
-          <button class="nav-filter-btn" id="navFilterBtn" aria-label="Toggle Catalog Filters" title="Toggle Filters">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
-            </svg>
-            <span>Filters</span>
-          </button>
-          <div class="subnav-guarantee-badge" onclick="app.showToast('2-Year Unconditional Hardware Guarantee on all items.', 'info');">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
-            <span>2-Year Warranty Portal</span>
+      <!-- Mobile offcanvas -->
+      <div class="offcanvas offcanvas-end offcanvas-portfolio d-lg-none" tabindex="-1" id="mobileNav">
+        <div class="offcanvas-header border-bottom border-dark">
+          <h5 class="offcanvas-title text-white fw-bold">Anitta<span class="text-sky">.</span></h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column gap-2 pt-3">
+          <a class="nav-link px-3 py-2 rounded-3" href="#about" data-section="about">About</a>
+          <a class="nav-link px-3 py-2 rounded-3" href="#experience" data-section="experience">Experience</a>
+          <a class="nav-link px-3 py-2 rounded-3" href="#projects" data-section="projects">Projects</a>
+          <a class="nav-link px-3 py-2 rounded-3" href="#skills" data-section="skills">Skills</a>
+          <a class="nav-link px-3 py-2 rounded-3" href="#contact" data-section="contact">Contact</a>
+          <div class="mt-4 pt-3 border-top border-dark">
+            <a href="#" class="btn btn-resume w-100 text-center">⬇ Download Resume</a>
           </div>
         </div>
       </div>
     </div>
+  </nav>
 
-    <!-- Mobile Compact Sticky Navigation Header (< 1024px) -->
-    <div class="header-mobile-bar">
-      <!-- Left: Hamburger Button -->
-      <button class="mobile-header-btn mobile-hamburger-btn" id="mobileNavToggle" aria-label="Open mobile menu">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
-
-      <!-- Center: Centered Logo -->
-      <a href="#" class="mobile-brand-logo" aria-label="Noble Quality Store Homepage">
-        <div class="logo-symbol mobile-logo-symbol">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-            <polyline points="2 17 12 22 22 17"></polyline>
-            <polyline points="2 12 12 17 22 12"></polyline>
-          </svg>
-        </div>
-        <span class="mobile-logo-title">NOBLE<span>.</span></span>
-      </a>
-
-      <!-- Right: Quick Action Buttons (Search Toggle, Cart with Badge) -->
-      <div class="mobile-header-actions">
-        <!-- Search Toggle Button -->
-        <button class="mobile-header-btn" id="mobileSearchToggleBtn" aria-label="Toggle mobile search bar" title="Search">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </button>
-
-        <!-- Cart Button with Count Badge -->
-        <button class="mobile-header-btn mobile-cart-btn" id="mobileCartTriggerBtn" aria-label="Open Cart" title="View Cart">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <path d="M16 10a4 4 0 0 1-8 0"></path>
-          </svg>
-          <span class="action-badge mobile-badge" id="mobileCartBadgeCount">0</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Expandable Search Bar (Directly below mobile header row) -->
-    <div class="mobile-expandable-search" id="mobileExpandableSearch">
-      <div class="mobile-search-form">
-        <!-- Mobile Category Select -->
-        <div class="mobile-search-cat-wrapper">
-          <select id="mobileSearchCategorySelect" class="mobile-search-cat-select" aria-label="Mobile Search Category">
-            <option value="all">All</option>
-            <option value="Audio">Audio</option>
-            <option value="Workspace">Workspace</option>
-            <option value="Apparel">Apparel</option>
-            <option value="Travel">Travel</option>
-          </select>
-          <svg class="search-select-chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polyline points="6 9 12 15 18 9"></polyline>
-          </svg>
-        </div>
-
-        <div class="mobile-search-field-box">
-          <input type="search" id="mobileSearchInput" placeholder="Search curated products, gear, apparel..." autocomplete="off" aria-label="Search Catalog on Mobile">
-          <button class="search-clear-btn" id="mobileSearchClearBtn" aria-label="Clear mobile search input">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18"></line>
-              <line x1="6" y1="6" x2="18" y2="18"></line>
-            </svg>
-          </button>
-        </div>
-
-        <button class="mobile-search-action-btn" id="mobileSearchSubmitBtn" aria-label="Submit Search">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </button>
-      </div>
-
-      <!-- Mobile Autocomplete Container -->
-      <div class="search-autocomplete-dropdown mobile-autocomplete-dropdown" id="mobileSearchAutocompleteDropdown"></div>
-    </div>
-  </header>
-
-  <!-- =========================================================================
-       Slide-Out Mobile Navigation Drawer (< 1024px) with Accordion Subcategories
-       ========================================================================= -->
-  <div class="drawer-backdrop" id="mobileNavBackdrop"></div>
-  <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation Drawer">
-    <!-- Drawer Header -->
-    <div class="mobile-nav-header">
-      <div class="brand-logo" style="gap: 0.5rem;">
-        <div class="logo-symbol" style="width: 32px; height: 32px;">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-            <polyline points="2 17 12 22 22 17"></polyline>
-            <polyline points="2 12 12 17 22 12"></polyline>
-          </svg>
-        </div>
-        <div class="logo-title" style="color: #FFF; font-size: 1.15rem;">NOBLE<span>.</span></div>
-      </div>
-      <button class="drawer-close-btn" id="mobileNavCloseBtn" aria-label="Close menu">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Quick User Bar & Currency Select in Drawer -->
-    <div class="mobile-drawer-user-card">
-      <div class="drawer-user-info">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-          <circle cx="12" cy="7" r="4"></circle>
-        </svg>
-        <span>Noble Collective Portal</span>
-      </div>
-      <div class="drawer-currency-box">
-        <label for="mobileCurrencySelect">Currency:</label>
-        <select id="mobileCurrencySelect" class="currency-select-inline" aria-label="Select Currency on Mobile">
-          <option value="INR" selected>INR (₹)</option>
-          <option value="USD">USD ($)</option>
-          <option value="EUR">EUR (€)</option>
-          <option value="GBP">GBP (£)</option>
-          <option value="JPY">JPY (¥)</option>
-        </select>
-      </div>
-    </div>
-
-    <!-- Mobile Accordion Subcategory Navigation -->
-    <div class="mobile-nav-links">
-      <!-- Direct Link: Shop All -->
-      <a href="#catalog" class="mobile-nav-link direct-link" data-category="all">
-        <span>⚡ Shop All Curated Pieces</span>
-        <span class="mobile-link-arrow">&rarr;</span>
-      </a>
-
-      <!-- Accordion: Audio & Gear -->
-      <div class="mobile-accordion-group">
-        <button class="mobile-accordion-trigger" aria-expanded="false">
-          <span class="accordion-title-wrap">
-            <span class="accordion-icon">🎧</span>
-            <span>Audio & Gear</span>
-          </span>
-          <span class="accordion-toggle-sym">+</span>
-        </button>
-        <div class="mobile-accordion-panel">
-          <a href="#catalog" class="mobile-sublink" data-category="Audio">All Audio Gear</a>
-          <a href="#catalog" class="mobile-sublink" data-category="Audio" data-subcategory="headphones">Studio Headphones</a>
-          <a href="#catalog" class="mobile-sublink" data-category="Audio" data-subcategory="earbuds">ANC Wireless Earbuds</a>
-          <a href="#catalog" class="mobile-sublink" data-category="Audio" data-subcategory="dac">Desktop Amps & DACs</a>
-          <a href="#catalog" class="mobile-sublink" data-category="Audio" data-subcategory="cables">Audiophile Accessories</a>
-        </div>
-      </div>
-
-      <!-- Accordion: Workspace Design -->
-      <div class="mobile-accordion-group">
-        <button class="mobile-accordion-trigger" aria-expanded="false">
-          <span class="accordion-title-wrap">
-            <span class="accordion-icon">🖥️</span>
-            <span>Workspace Design</span>
-          </span>
-          <span class="accordion-toggle-sym">+</span>
-        </button>
-        <div class="mobile-accordion-panel">
-          <a href="#catalog" class="mobile-sublink" data-category="Workspace">All Workspace</a>
-          <a href="#catalog" class="mobile-sublink" data-category="Workspace" data-subcategory="keyboards">Mechanical Keyboards</a>
-          <a href="#catalog" class="mobile-sublink" data-category="Workspace" data-subcategory="seating">Ergonomic Mesh Seating</a>
-          <a href="#catalog" class="mobile-sublink" data-category="Workspace" data-subcategory="deskmats">Full-Grain Desk Mats</a>
-          <a href="#catalog" class="mobile-sublink" data-category="Workspace" data-subcategory="arms">Articulating Monitor Arms</a>
-        </div>
-      </div>
-
-      <!-- Accordion: Minimalist Apparel -->
-      <div class="mobile-accordion-group">
-        <button class="mobile-accordion-trigger" aria-expanded="false">
-          <span class="accordion-title-wrap">
-            <span class="accordion-icon">🧥</span>
-            <span>Minimalist Apparel</span>
-          </span>
-          <span class="accordion-toggle-sym">+</span>
-        </button>
-        <div class="mobile-accordion-panel">
-          <a href="#catalog" class="mobile-sublink" data-category="Apparel">All Apparel</a>
-          <a href="#catalog" class="mobile-sublink" data-category="Apparel" data-subcategory="tees">100% Merino Wool Tees</a>
-          <a href="#catalog" class="mobile-sublink" data-category="Apparel" data-subcategory="hoodies">Heavyweight Hoodies</a>
-          <a href="#catalog" class="mobile-sublink" data-category="Apparel" data-subcategory="outerwear">Weatherproof Shells</a>
-          <a href="#catalog" class="mobile-sublink" data-category="Apparel" data-subcategory="trousers">Technical Commuter Wear</a>
-        </div>
-      </div>
-
-      <!-- Accordion: Travel & Carry -->
-      <div class="mobile-accordion-group">
-        <button class="mobile-accordion-trigger" aria-expanded="false">
-          <span class="accordion-title-wrap">
-            <span class="accordion-icon">🎒</span>
-            <span>Travel & Carry</span>
-            <span class="nav-badge-deal" style="margin-left: 0.5rem;">HOT</span>
-          </span>
-          <span class="accordion-toggle-sym">+</span>
-        </button>
-        <div class="mobile-accordion-panel">
-          <a href="#catalog" class="mobile-sublink" data-category="Travel">All Travel & Carry</a>
-          <a href="#catalog" class="mobile-sublink" data-category="Travel" data-subcategory="backpacks">Ballistic Backpacks</a>
-          <a href="#catalog" class="mobile-sublink" data-category="Travel" data-subcategory="slings">Modular EDC Slings</a>
-          <a href="#catalog" class="mobile-sublink" data-category="Travel" data-subcategory="pouches">Cable & Tech Pouches</a>
-          <a href="#catalog" class="mobile-sublink" data-category="Travel" data-subcategory="duffels">Weekend Duffels</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Mobile Drawer Quick Actions Bottom -->
-    <div class="mobile-drawer-footer">
-      <button class="mobile-drawer-action-btn" id="mobileDrawerWishlistBtn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-        </svg>
-        <span>Saved Items (<span id="mobileDrawerWishlistCount">0</span>)</span>
-      </button>
-      <button class="mobile-drawer-action-btn" onclick="app.showToast('Connecting with 24/7 concierge specialist...', 'info'); return false;">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-        </svg>
-        <span>Live Concierge Chat</span>
-      </button>
-    </div>
-  </aside>
-
-  <!-- =========================================================================
-       4. Main Content Area
-       ========================================================================= -->
-  <main id="mainContent">
-
-    <!-- Hero Section -->
-    <section class="hero-section" aria-label="Hero Showcase">
-      <div class="hero-glow-1"></div>
-      <div class="hero-glow-2"></div>
-      
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="hero-tag">
-            <span class="hero-tag-dot"></span>
-            Spring / Summer 2026 Collection
+  <!-- ========== HERO SECTION ========== -->
+  <section id="hero">
+    <div class="container position-relative" style="z-index: 1;">
+      <div class="row align-items-center gy-5">
+        <!-- LEFT — Text Content -->
+        <div class="col-lg-6 order-2 order-lg-1 reveal-left">
+          <!-- Badge -->
+          <div class="mb-3">
+            <span class="hero-badge"><span class="hero-badge-dot"></span> Available for opportunities</span>
           </div>
-          <h1 class="hero-title">
-            Engineered Elegance.<br>
-            <span class="gradient-text">Everyday Mastery.</span>
+
+          <!-- Name -->
+          <p class="text-gray font-mono small mb-2" style="letter-spacing:3px; text-transform:uppercase;">Hello, I'm</p>
+          <h1 class="hero-name mb-3">
+            <span class="text-white">Anitta</span><br>
+            <span class="text-gradient">Maria Joseph</span>
           </h1>
-          <p class="hero-description">
-            Discover precision-crafted audio components, architecturally inspired workspaces, and modular carry gear forged from aerospace titanium and sustainable merino wool.
+
+          <!-- Typing role -->
+          <div class="hero-typing-wrapper mb-3">
+            <span class="text-gray font-mono small">I'm a</span>
+            <span id="typingText" class="hero-typing-text typing-cursor"></span>
+          </div>
+
+          <!-- Bio -->
+          <p class="text-gray mb-4" style="max-width: 480px; line-height: 1.7;">
+            Passionate full-stack developer specializing in Flutter mobile apps, React web development, and UI/UX design. I craft pixel-perfect interfaces and robust applications that delight users and drive results.
           </p>
-          <div class="hero-ctas">
-            <a href="#catalog" class="btn btn-primary-amber" id="heroShopBtn">
-              Explore Collection
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-              </svg>
-            </a>
-            <button class="btn btn-outline-sky" id="heroLearnMoreBtn">
-              View Lookbook & Tech Specs
-            </button>
+
+          <!-- Stats -->
+          <div class="row g-2 mb-4" style="max-width: 480px;">
+            <div class="col-3"><div class="stat-card"><div class="stat-icon">🚀</div><div class="stat-value">15+</div><div class="stat-label">Projects Delivered</div></div></div>
+            <div class="col-3"><div class="stat-card"><div class="stat-icon">🎓</div><div class="stat-value">50+</div><div class="stat-label">Students Trained</div></div></div>
+            <div class="col-3"><div class="stat-card"><div class="stat-icon">💼</div><div class="stat-value">3+</div><div class="stat-label">Years Experience</div></div></div>
+            <div class="col-3"><div class="stat-card"><div class="stat-icon">⭐</div><div class="stat-value">10+</div><div class="stat-label">Happy Clients</div></div></div>
           </div>
-          
-          <div class="hero-stats">
-            <div class="hero-stat-item">
-              <span class="hero-stat-value">99.8%</span>
-              <span class="hero-stat-label">Customer Satisfaction</span>
+
+          <!-- CTA Buttons -->
+          <div class="d-flex flex-wrap gap-3 mb-4">
+            <a href="#projects" class="btn-primary-glow">View Projects <span>→</span></a>
+            <a href="mailto:anittajoseph339@gmail.com" class="btn-outline-yellow"><span class="text-yellow">✉</span> Hire Me</a>
+          </div>
+
+          <!-- Social links -->
+          <div class="d-flex align-items-center gap-3">
+            <span class="text-gray font-mono" style="font-size: 0.7rem;">Connect:</span>
+            <a href="https://github.com/anitta12345" target="_blank" class="social-link-sm">🐙 <span class="d-none d-sm-inline">GitHub</span></a>
+            <a href="https://linkedin.com/in/anitta-maria-joseph" target="_blank" class="social-link-sm">💼 <span class="d-none d-sm-inline">LinkedIn</span></a>
+            <a href="https://wa.me/919207368917" target="_blank" class="social-link-sm">💬 <span class="d-none d-sm-inline">WhatsApp</span></a>
+          </div>
+        </div>
+
+        <!-- RIGHT — Profile Photo -->
+        <div class="col-lg-6 order-1 order-lg-2 d-flex justify-content-center reveal-right">
+          <div class="profile-photo-container">
+            <!-- Outer glows -->
+            <div class="profile-glow-1"></div>
+            <div class="profile-glow-2"></div>
+
+            <!-- Spinning ring -->
+            <div class="profile-ring"><div class="profile-ring-inner"></div></div>
+
+            <!-- Image -->
+            <div class="profile-img-wrapper">
+              <!-- REPLACE WITH MY PHOTO — using images/author.jpeg -->
+              <img id="profilePhoto" src="images/author.jpeg" alt="Anitta Maria Joseph — Flutter Developer & UI/UX Designer" />
+              <!-- Fallback if image fails -->
+              <div id="profileFallback" class="profile-fallback">
+                <span class="profile-fallback-icon">👩‍💻</span>
+                <span class="profile-fallback-text">Profile Photo</span>
+              </div>
             </div>
-            <div class="hero-stat-item">
-              <span class="hero-stat-value">2-Year</span>
-              <span class="hero-stat-label">Unconditional Warranty</span>
-            </div>
-            <div class="hero-stat-item">
-              <span class="hero-stat-value">Carbon 0</span>
-              <span class="hero-stat-label">Net Negative Certified</span>
-            </div>
-          </div>
-        </div>
 
-        <!-- Hero Showcase Card -->
-        <div class="hero-visual-card">
-          <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80" 
-               alt="Noble Apex Studio ANC Wireless Headphones" 
-               class="hero-visual-img"
-               id="heroShowcaseImage">
-          <div class="hero-floating-pill">
-            <div>
-              <div style="font-size: 0.75rem; color: #94A3B8; text-transform: uppercase; font-weight: 700;">Spotlight Featured</div>
-              <div style="font-weight: 700; font-size: 0.95rem;">Noble Apex Studio ANC</div>
-            </div>
-            <div class="pill-price" id="heroSpotlightPrice">₹29,490</div>
-            <button class="btn btn-primary-amber" style="padding: 0.45rem 0.9rem; font-size: 0.75rem;" onclick="app.openQuickView(1)">
-              Quick View
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Trust Highlights Bar -->
-    <section class="trust-bar" aria-label="Customer Guarantees">
-      <div class="container trust-grid">
-        <div class="trust-item">
-          <div class="trust-icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="1" y="3" width="15" height="13"></rect>
-              <polygon points="16 8 20 8 23 11 23 16 16 16 8"></polygon>
-              <circle cx="5.5" cy="18.5" r="2.5"></circle>
-              <circle cx="18.5" cy="18.5" r="2.5"></circle>
-            </svg>
-          </div>
-          <div>
-            <div class="trust-title">Free Worldwide Shipping</div>
-            <div class="trust-desc" id="trustShippingDesc">Complimentary express shipping over ₹7,999</div>
-          </div>
-        </div>
-
-        <div class="trust-item">
-          <div class="trust-icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
-          </div>
-          <div>
-            <div class="trust-title">2-Year Full Coverage</div>
-            <div class="trust-desc">Guaranteed replacement protection</div>
-          </div>
-        </div>
-
-        <div class="trust-item">
-          <div class="trust-icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="23 4 23 10 17 10"></polyline>
-              <polyline points="1 20 1 14 7 14"></polyline>
-              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
-            </svg>
-          </div>
-          <div>
-            <div class="trust-title">30-Day Risk-Free Trial</div>
-            <div class="trust-desc">Hassle-free pre-paid returns</div>
-          </div>
-        </div>
-
-        <div class="trust-item">
-          <div class="trust-icon-box">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-          </div>
-          <div>
-            <div class="trust-title">24/7 Concierge Support</div>
-            <div class="trust-desc">Live audio & product specialists</div>
+            <!-- Floating tech badges -->
+            <div class="floating-badge fb-1">📱 Flutter</div>
+            <div class="floating-badge fb-2">⚛️ React</div>
+            <div class="floating-badge fb-3">✏️ Figma</div>
+            <div class="floating-badge fb-4">🔥 Firebase</div>
+            <div class="floating-badge fb-5">🎯 Dart</div>
+            <div class="floating-badge fb-6">🔀 Git</div>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- Category Pills Quick Navigation -->
-    <section class="quick-categories-section">
-      <div class="container">
-        <div class="quick-category-pills" id="quickCategoryPills" role="tablist">
-          <button class="category-pill active" data-category="all" role="tab" aria-selected="true">
-            <span>✨ All Curated</span>
-            <span class="pill-count" id="countAll">12</span>
-          </button>
-          <button class="category-pill" data-category="Audio" role="tab" aria-selected="false">
-            <span>🎧 Audio & Gear</span>
-            <span class="pill-count" id="countAudio">3</span>
-          </button>
-          <button class="category-pill" data-category="Workspace" role="tab" aria-selected="false">
-            <span>🖥️ Workspace</span>
-            <span class="pill-count" id="countWorkspace">3</span>
-          </button>
-          <button class="category-pill" data-category="Apparel" role="tab" aria-selected="false">
-            <span>🧥 Apparel</span>
-            <span class="pill-count" id="countApparel">3</span>
-          </button>
-          <button class="category-pill" data-category="Travel" role="tab" aria-selected="false">
-            <span>🎒 Travel & EDC</span>
-            <span class="pill-count" id="countTravel">3</span>
-          </button>
-        </div>
+      <!-- Scroll indicator -->
+      <div class="text-center mt-5 pt-3">
+        <a href="#about" class="scroll-indicator text-decoration-none">
+          <span class="scroll-indicator-label">Scroll Down</span>
+          <div class="scroll-mouse"><div class="scroll-dot"></div></div>
+        </a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- =======================================================================
-         5. Product Catalog & Advanced Filtering
-         ======================================================================= -->
-    <section class="catalog-section" id="catalog" aria-label="Product Catalog">
-      <div class="container catalog-layout" id="catalogLayout">
-        
-        <!-- Sidebar Filter (Desktop & Mobile Drawer) -->
-        <aside class="filter-sidebar" id="filterSidebar" aria-label="Catalog Filters">
-          <div class="filter-header">
-            <h2 class="filter-title">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="4" y1="21" x2="4" y2="14"></line>
-                <line x1="4" y1="10" x2="4" y2="3"></line>
-                <line x1="12" y1="21" x2="12" y2="12"></line>
-                <line x1="12" y1="8" x2="12" y2="3"></line>
-                <line x1="20" y1="21" x2="20" y2="16"></line>
-                <line x1="20" y1="12" x2="20" y2="3"></line>
-                <line x1="1" y1="14" x2="7" y2="14"></line>
-                <line x1="9" y1="8" x2="15" y2="8"></line>
-                <line x1="17" y1="16" x2="23" y2="16"></line>
-              </svg>
-              Filter Products
-            </h2>
-            <div class="filter-header-actions">
-              <button class="filter-reset-btn" id="resetFiltersBtn">Reset</button>
-              <!-- Hide Arrow Button -->
-              <button class="filter-hide-btn" id="hideFilterBtn" aria-label="Hide Filter Section" title="Hide Filters">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="19" y1="12" x2="5" y2="12"></line>
-                  <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
-                <span>Hide</span>
-              </button>
+  <!-- Divider -->
+  <div class="container"><div class="section-line"></div></div>
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section id="about" class="py-5 py-lg-6" style="padding-top: 6rem; padding-bottom: 6rem;">
+    <div class="container">
+      <!-- Header -->
+      <div class="text-center mb-5 reveal">
+        <p class="section-title-label">Get to know me</p>
+        <h2 class="display-5 fw-black text-white mb-3">About <span class="text-gradient">Me</span></h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="row gy-5">
+        <!-- Left — Story -->
+        <div class="col-lg-6 reveal-left">
+          <div class="about-story-card mb-4">
+            <span class="about-story-quote">"</span>
+            <h3 class="fw-bold text-white mb-3">My Story</h3>
+            <div class="d-flex flex-column gap-3 text-gray" style="line-height: 1.75;">
+              <p class="mb-0">I'm a passionate developer from Kerala, India, with a strong foundation in both mobile and web development. My journey began with a deep curiosity for creating digital experiences that are both beautiful and functional.</p>
+              <p class="mb-0">Specializing in <span class="text-sky fw-semibold">Flutter</span> for mobile and <span class="text-yellow fw-semibold">React</span> for web, I bridge the gap between design and engineering — crafting apps that users love and clients trust.</p>
+              <p class="mb-0">Beyond coding, I've had the privilege of training 50+ students in mobile and web development, which has sharpened my ability to communicate complex concepts clearly and mentor junior developers.</p>
             </div>
           </div>
 
-          <!-- Filter: Search inside Catalog -->
-          <div class="filter-group">
-            <div class="filter-group-title">Filter by Keyword</div>
-            <input type="text" id="catalogSearchInput" placeholder="e.g. titanium, wool, anc..." aria-label="Filter by keyword">
-          </div>
-
-          <!-- Filter: Categories -->
-          <div class="filter-group">
-            <div class="filter-group-title">Categories</div>
-            <div class="filter-options-list" id="categoryCheckboxes">
-              <label class="filter-checkbox-label">
-                <div class="filter-checkbox-left">
-                  <input type="checkbox" value="Audio" class="category-filter-checkbox" checked>
-                  <span>Audio & Gear</span>
-                </div>
-                <span class="pill-count">3</span>
-              </label>
-              <label class="filter-checkbox-label">
-                <div class="filter-checkbox-left">
-                  <input type="checkbox" value="Workspace" class="category-filter-checkbox" checked>
-                  <span>Workspace</span>
-                </div>
-                <span class="pill-count">3</span>
-              </label>
-              <label class="filter-checkbox-label">
-                <div class="filter-checkbox-left">
-                  <input type="checkbox" value="Apparel" class="category-filter-checkbox" checked>
-                  <span>Apparel</span>
-                </div>
-                <span class="pill-count">3</span>
-              </label>
-              <label class="filter-checkbox-label">
-                <div class="filter-checkbox-left">
-                  <input type="checkbox" value="Travel" class="category-filter-checkbox" checked>
-                  <span>Travel & EDC</span>
-                </div>
-                <span class="pill-count">3</span>
-              </label>
+          <!-- What I do grid -->
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="about-what-card">
+                <span class="about-what-icon">📱</span>
+                <p class="fw-semibold text-white small mb-1">Mobile Development</p>
+                <p class="text-gray mb-0" style="font-size:0.75rem;">Production-ready Flutter apps for iOS & Android</p>
+              </div>
             </div>
-          </div>
-
-          <!-- Filter: Price Range Slider -->
-          <div class="filter-group">
-            <div class="filter-group-title">
-              <span>Max Price</span>
-              <span class="price-current-tag" id="priceCurrentDisplay">₹42,250</span>
+            <div class="col-6">
+              <div class="about-what-card">
+                <span class="about-what-icon">🌐</span>
+                <p class="fw-semibold text-white small mb-1">Web Development</p>
+                <p class="text-gray mb-0" style="font-size:0.75rem;">Modern React & JavaScript web applications</p>
+              </div>
             </div>
-            <div class="price-slider-box">
-              <input type="range" id="priceRangeSlider" min="20" max="500" step="10" value="500" class="price-range-input" aria-label="Maximum Price">
-              <div class="price-values-display">
-                <span id="priceMinDisplay">₹1,690</span>
-                <span id="priceMaxDisplay">₹42,250</span>
+            <div class="col-6">
+              <div class="about-what-card">
+                <span class="about-what-icon">🎨</span>
+                <p class="fw-semibold text-white small mb-1">UI/UX Design</p>
+                <p class="text-gray mb-0" style="font-size:0.75rem;">Figma prototypes & pixel-perfect designs</p>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="about-what-card">
+                <span class="about-what-icon">🎓</span>
+                <p class="fw-semibold text-white small mb-1">Tech Training</p>
+                <p class="text-gray mb-0" style="font-size:0.75rem;">Teaching Flutter & web dev to students</p>
               </div>
             </div>
           </div>
+        </div>
 
-          <!-- Filter: Color Swatches -->
-          <div class="filter-group">
-            <div class="filter-group-title">Colorway</div>
-            <div class="color-swatches-grid" id="colorFilterGrid">
-              <button class="color-swatch-btn" data-color="all" title="All Colors" style="background: linear-gradient(135deg, #000 0%, #fff 100%);"></button>
-              <button class="color-swatch-btn" data-color="Black" title="Matte Black" style="background-color: #0F172A;"></button>
-              <button class="color-swatch-btn" data-color="Silver" title="Anodized Silver" style="background-color: #CBD5E1;"></button>
-              <button class="color-swatch-btn" data-color="Navy" title="Midnight Navy" style="background-color: #1E3A8A;"></button>
-              <button class="color-swatch-btn" data-color="Sage" title="Sage Green" style="background-color: #64748B;"></button>
-              <button class="color-swatch-btn" data-color="Tan" title="Camel / Saddle Tan" style="background-color: #B45309;"></button>
-              <button class="color-swatch-btn" data-color="Amber" title="Solar Amber" style="background-color: #F59E0B;"></button>
+        <!-- Right — Info cards -->
+        <div class="col-lg-6 reveal-right">
+          <h3 class="fw-bold text-white mb-4">Quick Info</h3>
+          <div class="d-flex flex-column gap-3 reveal-stagger">
+            <!-- Info cards -->
+            <div class="info-card">
+              <div class="info-card-icon" style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3);">📍</div>
+              <div><p class="info-card-label mb-0">Location</p><p class="info-card-value mb-0">Kerala, India</p></div>
+            </div>
+            <div class="info-card">
+              <div class="info-card-icon" style="background:rgba(250,204,21,0.1); border:1px solid rgba(250,204,21,0.3);">📧</div>
+              <div><p class="info-card-label mb-0">Email</p><p class="info-card-value mb-0">anittajoseph339@gmail.com</p></div>
+            </div>
+            <div class="info-card">
+              <div class="info-card-icon" style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3);">📞</div>
+              <div><p class="info-card-label mb-0">Phone</p><p class="info-card-value mb-0">+91 9207368917 | +91 9778172632</p></div>
+            </div>
+            <div class="info-card">
+              <div class="info-card-icon" style="background:rgba(250,204,21,0.1); border:1px solid rgba(250,204,21,0.3);">💼</div>
+              <div><p class="info-card-label mb-0">Status</p><p class="info-card-value mb-0">Open to Full-time & Freelance</p></div>
+            </div>
+            <div class="info-card">
+              <div class="info-card-icon" style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3);">🗣️</div>
+              <div><p class="info-card-label mb-0">Languages</p><p class="info-card-value mb-0">English, Malayalam, Hindi</p></div>
+            </div>
+            <div class="info-card">
+              <div class="info-card-icon" style="background:rgba(250,204,21,0.1); border:1px solid rgba(250,204,21,0.3);">🎓</div>
+              <div><p class="info-card-label mb-0">Education</p><p class="info-card-value mb-0">BSc Computer Science — MG University</p></div>
             </div>
           </div>
 
-          <!-- Filter: Star Rating -->
-          <div class="filter-group">
-            <div class="filter-group-title">Minimum Rating</div>
-            <div class="filter-options-list">
-              <label class="rating-filter-item">
-                <input type="radio" name="ratingFilter" value="0" checked>
-                <span>All Ratings</span>
-              </label>
-              <label class="rating-filter-item">
-                <input type="radio" name="ratingFilter" value="4.8">
-                <span class="stars">★★★★★</span>
-                <span>4.8 & above</span>
-              </label>
-              <label class="rating-filter-item">
-                <input type="radio" name="ratingFilter" value="4.5">
-                <span class="stars">★★★★☆</span>
-                <span>4.5 & above</span>
-              </label>
-              <label class="rating-filter-item">
-                <input type="radio" name="ratingFilter" value="4.0">
-                <span class="stars">★★★★☆</span>
-                <span>4.0 & above</span>
-              </label>
+          <!-- CTA block -->
+          <div class="about-cta-block mt-4">
+            <p class="text-gray small mb-3">Let's build something amazing together. I'm currently taking on new projects and collaborations.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <a href="mailto:anittajoseph339@gmail.com" class="btn btn-sm px-3 py-2 rounded-3 fw-semibold" style="background:linear-gradient(135deg,#38BDF8,#0EA5E9);color:#09090B;">✉ Let's Talk</a>
+              <a href="https://github.com/anitta12345" target="_blank" class="btn btn-sm px-3 py-2 rounded-3 fw-semibold text-white" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1);">🐙 GitHub</a>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-          <!-- Filter: In Stock Only Toggle -->
-          <div class="filter-group">
-            <label class="toggle-switch-label">
-              <span style="font-size: 0.875rem; font-weight: 700;">In Stock Only</span>
-              <div class="toggle-switch">
-                <input type="checkbox" id="inStockToggle">
-                <span class="slider-track"></span>
-              </div>
-            </label>
-          </div>
-        </aside>
+  <div class="container"><div class="section-line-yellow"></div></div>
 
-        <!-- Catalog Main Stream -->
-        <div class="catalog-main">
-          
-          <!-- Catalog Toolbar -->
-          <div class="catalog-toolbar">
-            <div class="catalog-count-text" id="catalogCountText">
-              Showing <strong>12</strong> of <strong>12</strong> items
-            </div>
+  <!-- ========== EXPERIENCE SECTION ========== -->
+  <section id="experience" style="padding-top: 6rem; padding-bottom: 6rem;">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <p class="section-title-label">My journey</p>
+        <h2 class="display-5 fw-black text-white mb-3">Experience & <span class="text-gradient">Education</span></h2>
+        <div class="section-divider"></div>
+      </div>
 
-            <!-- Mobile Filter Trigger -->
-            <button class="mobile-filter-trigger" id="mobileFilterTrigger">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
-              </svg>
-              Filter & Sort
-            </button>
-
-            <!-- Sorting & View Controls -->
-            <div class="catalog-controls-right">
-              <div class="sort-select-wrapper">
-                <label for="catalogSortSelect">Sort By:</label>
-                <select id="catalogSortSelect" class="sort-select">
-                  <option value="featured">Featured Curations</option>
-                  <option value="price-asc">Price: Low to High</option>
-                  <option value="price-desc">Price: High to Low</option>
-                  <option value="rating">Highest Rated</option>
-                  <option value="newest">Newest Drops</option>
-                </select>
-              </div>
-
-              <!-- View Layout Switcher -->
-              <div class="view-layout-toggle" role="group" aria-label="Layout View">
-                <button class="view-btn active" id="viewGridBtn" aria-label="Grid layout" title="Grid View">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="3" width="7" height="7"></rect>
-                    <rect x="14" y="3" width="7" height="7"></rect>
-                    <rect x="14" y="14" width="7" height="7"></rect>
-                    <rect x="3" y="14" width="7" height="7"></rect>
-                  </svg>
-                </button>
-                <button class="view-btn" id="viewListBtn" aria-label="List layout" title="List View">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="8" y1="6" x2="21" y2="6"></line>
-                    <line x1="8" y1="12" x2="21" y2="12"></line>
-                    <line x1="8" y1="18" x2="21" y2="18"></line>
-                    <line x1="3" y1="6" x2="3.01" y2="6"></line>
-                    <line x1="3" y1="12" x2="3.01" y2="12"></line>
-                    <line x1="3" y1="18" x2="3.01" y2="18"></line>
-                  </svg>
-                </button>
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="timeline reveal">
+            <!-- Item 1 -->
+            <div class="timeline-item">
+              <div class="timeline-node">💼</div>
+              <div class="timeline-card">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                  <div>
+                    <h5 class="fw-bold text-white mb-1">Flutter Mobile Developer</h5>
+                    <p class="fw-semibold text-sky small mb-0">Freelance / Contract</p>
+                  </div>
+                  <div class="d-flex gap-2 flex-wrap">
+                    <span class="timeline-period" style="background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.3); color:#38BDF8;">2024 – Present</span>
+                    <span class="timeline-type-badge" style="background:rgba(56,189,248,0.1); color:#38BDF8; border:1px solid rgba(56,189,248,0.2);">Work</span>
+                  </div>
+                </div>
+                <div class="d-flex flex-column gap-2 mt-3">
+                  <div class="timeline-highlight"><span class="timeline-highlight-dot" style="background:#38BDF8;"></span>Developed production-grade Flutter apps deployed to Google Play Store &amp; Apple App Store</div>
+                  <div class="timeline-highlight"><span class="timeline-highlight-dot" style="background:#38BDF8;"></span>Built 5+ client mobile applications with clean architecture patterns</div>
+                  <div class="timeline-highlight"><span class="timeline-highlight-dot" style="background:#38BDF8;"></span>Integrated REST APIs, Firebase Auth, Firestore, and push notifications</div>
+                  <div class="timeline-highlight"><span class="timeline-highlight-dot" style="background:#38BDF8;"></span>Implemented advanced UI/UX with custom animations and micro-interactions</div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <!-- Active Filter Tags Display -->
-          <div class="active-filters-bar" id="activeFiltersBar"></div>
-
-          <!-- Product Cards Grid Container -->
-          <div class="products-grid" id="productsGrid" aria-live="polite">
-            <!-- Dynamic Cards Injected via JS -->
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- =========================================================================
-       6. Slide-Out Shopping Cart Drawer
-       ========================================================================= -->
-  <div class="drawer-backdrop" id="cartDrawerBackdrop"></div>
-  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
-    <!-- Header -->
-    <div class="cart-drawer-header">
-      <h2 class="cart-drawer-title">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <path d="M16 10a4 4 0 0 1-8 0"></path>
-        </svg>
-        Your Bag (<span id="cartDrawerCount">0</span>)
-      </h2>
-      <button class="drawer-close-btn" id="cartDrawerCloseBtn" aria-label="Close cart">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Free Shipping Progress Meter -->
-    <div class="free-shipping-meter">
-      <div class="shipping-progress-text" id="shippingProgressText">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="1" y="3" width="15" height="13"></rect>
-          <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
-        </svg>
-        <span id="shippingMeterMessage">Add $99.00 more for Free Worldwide Shipping</span>
-      </div>
-      <div class="shipping-progress-bar-bg">
-        <div class="shipping-progress-bar-fill" id="shippingProgressBarFill" style="width: 0%;"></div>
-      </div>
-    </div>
-
-    <!-- Cart Line Items -->
-    <div class="cart-drawer-items" id="cartDrawerItems">
-      <!-- Items dynamically populated via JS -->
-    </div>
-
-    <!-- Cart Footer & Calculation -->
-    <div class="cart-drawer-footer" id="cartDrawerFooter">
-      <!-- Promo Code Form -->
-      <div class="promo-code-box" id="promoCodeBox">
-        <input type="text" id="promoCodeInput" placeholder="Promo code (NOBLE20)" class="promo-code-input" aria-label="Promo code">
-        <button class="promo-code-apply-btn" id="promoApplyBtn">Apply</button>
-      </div>
-      <div id="promoAppliedTag" class="promo-applied-badge" style="display: none;">
-        <span>Promo applied: <strong id="appliedPromoCodeName"></strong></span>
-        <button id="removePromoBtn" style="color: inherit; font-size: 0.9rem;">&times;</button>
-      </div>
-
-      <!-- Price Breakdown -->
-      <div class="cart-summary-lines">
-        <div class="cart-summary-row">
-          <span>Subtotal</span>
-          <span id="cartSummarySubtotal">$0.00</span>
-        </div>
-        <div class="cart-summary-row" id="cartSummaryDiscountRow" style="display: none; color: var(--emerald-600);">
-          <span>Promo Discount</span>
-          <span id="cartSummaryDiscount">-$0.00</span>
-        </div>
-        <div class="cart-summary-row">
-          <span>Estimated Shipping</span>
-          <span id="cartSummaryShipping">Calculated</span>
-        </div>
-        <div class="cart-summary-row">
-          <span>Estimated Tax (8%)</span>
-          <span id="cartSummaryTax">$0.00</span>
-        </div>
-        <div class="cart-summary-row total-row">
-          <span>Estimated Total</span>
-          <span id="cartSummaryTotal">$0.00</span>
-        </div>
-      </div>
-
-      <!-- Checkout Button -->
-      <button class="checkout-btn" id="checkoutBtn">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-        <span>Proceed to Secure Checkout</span>
-      </button>
-    </div>
-  </aside>
-
-  <!-- =========================================================================
-       7. Slide-Out Wishlist Drawer
-       ========================================================================= -->
-  <div class="drawer-backdrop" id="wishlistDrawerBackdrop"></div>
-  <aside class="wishlist-drawer" id="wishlistDrawer" aria-label="Saved Wishlist Items">
-    <div class="cart-drawer-header">
-      <h2 class="cart-drawer-title">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-        </svg>
-        Saved Wishlist (<span id="wishlistDrawerCount">0</span>)
-      </h2>
-      <button class="drawer-close-btn" id="wishlistDrawerCloseBtn" aria-label="Close wishlist">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-    </div>
-    <div class="wishlist-drawer-items" id="wishlistDrawerItems">
-      <!-- Injected via JS -->
-    </div>
-  </aside>
-
-  <!-- =========================================================================
-       8. Product Quick View Modal
-       ========================================================================= -->
-  <div class="modal-overlay" id="quickViewModalOverlay" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle">
-    <div class="quickview-modal-content">
-      <button class="modal-close-btn" id="quickViewCloseBtn" aria-label="Close modal">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-
-      <div class="quickview-grid">
-        <!-- Gallery -->
-        <div class="modal-gallery">
-          <div class="modal-gallery-main">
-            <img src="" alt="" id="quickViewMainImg">
-          </div>
-          <div class="modal-gallery-thumbs" id="quickViewThumbs">
-            <!-- Thumbs populated via JS -->
-          </div>
-        </div>
-
-        <!-- Details -->
-        <div class="modal-info">
-          <span class="modal-category-badge" id="quickViewCategory">Audio</span>
-          <h2 class="modal-title" id="quickViewTitle">Product Name</h2>
-          
-          <div class="modal-rating-row">
-            <div class="modal-stars" id="quickViewStars">★★★★★</div>
-            <span class="modal-review-count" id="quickViewReviewCount">(128 customer reviews)</span>
-            <span class="modal-stock-badge" id="quickViewStockBadge">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              In Stock & Ready to Ship
-            </span>
-          </div>
-
-          <div class="modal-price-row">
-            <span class="modal-price-current" id="quickViewPriceCurrent">$249.00</span>
-            <span class="modal-price-original" id="quickViewPriceOriginal">$299.00</span>
-            <span class="modal-discount-tag" id="quickViewDiscountTag">SAVE 20%</span>
-          </div>
-
-          <!-- Variants -->
-          <div class="modal-variant-section">
-            <div class="variant-label">
-              Selected Colorway: <span id="quickViewSelectedColorName">Matte Black</span>
-            </div>
-            <div class="variant-colors" id="quickViewColors">
-              <!-- Colors injected via JS -->
+            <!-- Item 2 -->
+            <div class="timeline-item">
+              <div class="timeline-node node-yellow">💼</div>
+              <div class="timeline-card">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                  <div>
+                    <h5 class="fw-bold text-white mb-1">Flutter & Web Developer Trainer</h5>
+                    <p class="fw-semibold text-yellow small mb-0">Tech Training Institute</p>
+                  </div>
+                  <div class="d-flex gap-2 flex-wrap">
+                    <span class="timeline-period" style="background:rgba(250,204,21,0.12); border:1px solid rgba(250,204,21,0.3); color:#FACC15;">2023 – 2024</span>
+                    <span class="timeline-type-badge" style="background:rgba(250,204,21,0.1); color:#FACC15; border:1px solid rgba(250,204,21,0.2);">Work</span>
+                  </div>
+                </div>
+                <div class="d-flex flex-column gap-2 mt-3">
+                  <div class="timeline-highlight"><span class="timeline-highlight-dot" style="background:#FACC15;"></span>Trained 50+ students in Flutter, Dart, and web development fundamentals</div>
+                  <div class="timeline-highlight"><span class="timeline-highlight-dot" style="background:#FACC15;"></span>Designed comprehensive curriculum covering mobile and web stacks</div>
+                  <div class="timeline-highlight"><span class="timeline-highlight-dot" style="background:#FACC15;"></span>Mentored students on real-world project development and best practices</div>
+                  <div class="timeline-highlight"><span class="timeline-highlight-dot" style="background:#FACC15;"></span>Conducted hands-on workshops on React, Tailwind CSS, and Firebase</div>
+                </div>
+              </div>
             </div>
 
-            <div class="variant-label" style="margin-top: 0.5rem;">
-              Select Size / Edition: <span id="quickViewSelectedSizeName">Standard</span>
+            <!-- Item 3 -->
+            <div class="timeline-item">
+              <div class="timeline-node">💼</div>
+              <div class="timeline-card">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                  <div>
+                    <h5 class="fw-bold text-white mb-1">Frontend Web Developer</h5>
+                    <p class="fw-semibold text-sky small mb-0">BrandSpectra / 24Matrimony Projects</p>
+                  </div>
+                  <div class="d-flex gap-2 flex-wrap">
+                    <span class="timeline-period" style="background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.3); color:#38BDF8;">2022 – 2023</span>
+                    <span class="timeline-type-badge" style="background:rgba(56,189,248,0.1); color:#38BDF8; border:1px solid rgba(56,189,248,0.2);">Work</span>
+                  </div>
+                </div>
+                <div class="d-flex flex-column gap-2 mt-3">
+                  <div class="timeline-highlight"><span class="timeline-highlight-dot" style="background:#38BDF8;"></span>Developed multiple business websites with responsive mobile-first design</div>
+                  <div class="timeline-highlight"><span class="timeline-highlight-dot" style="background:#38BDF8;"></span>Worked on projects for BrandSpectra, LedKada, and WATech clients</div>
+                  <div class="timeline-highlight"><span class="timeline-highlight-dot" style="background:#38BDF8;"></span>Implemented custom CSS animations and interactive UI components</div>
+                  <div class="timeline-highlight"><span class="timeline-highlight-dot" style="background:#38BDF8;"></span>Collaborated with design teams to convert Figma mockups to production code</div>
+                </div>
+              </div>
             </div>
-            <div class="variant-sizes" id="quickViewSizes">
-              <!-- Sizes injected via JS -->
-            </div>
-          </div>
 
-          <!-- Quantity and Action Buttons -->
-          <div class="modal-actions-row">
-            <div class="quantity-stepper modal-qty-stepper">
-              <button class="stepper-btn" id="modalQtyMinus">&minus;</button>
-              <span class="stepper-count" id="modalQtyValue">1</span>
-              <button class="stepper-btn" id="modalQtyPlus">&plus;</button>
-            </div>
-            
-            <button class="btn modal-add-cart-btn" id="modalAddToCartBtn">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
-                <line x1="3" y1="6" x2="21" y2="6"></line>
-              </svg>
-              <span>Add to Cart</span>
-            </button>
-
-            <button class="modal-wishlist-toggle" id="modalWishlistToggleBtn" aria-label="Toggle Wishlist">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-              </svg>
-            </button>
-          </div>
-
-          <!-- Tabbed Info -->
-          <div class="modal-tabs">
-            <div class="modal-tabs-nav">
-              <button class="tab-btn active" data-tab="tabOverview">Overview</button>
-              <button class="tab-btn" data-tab="tabSpecs">Tech Specs</button>
-              <button class="tab-btn" data-tab="tabShipping">Shipping & Returns</button>
-            </div>
-            <div class="tab-panel active" id="tabOverview">
-              <p id="quickViewDescription">Detailed description goes here.</p>
-            </div>
-            <div class="tab-panel" id="tabSpecs">
-              <ul id="quickViewSpecsList" style="list-style: disc; padding-left: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem;">
-                <!-- Specs injected -->
-              </ul>
-            </div>
-            <div class="tab-panel" id="tabShipping">
-              <p>Free standard and express worldwide delivery on all orders over $99. Backed by our signature 30-day trial and 2-year warranty with instant replacement.</p>
+            <!-- Item 4 -->
+            <div class="timeline-item">
+              <div class="timeline-node node-yellow">🎓</div>
+              <div class="timeline-card">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                  <div>
+                    <h5 class="fw-bold text-white mb-1">BSc Computer Science</h5>
+                    <p class="fw-semibold text-yellow small mb-0">Mahatma Gandhi University, Kerala</p>
+                  </div>
+                  <div class="d-flex gap-2 flex-wrap">
+                    <span class="timeline-period" style="background:rgba(250,204,21,0.12); border:1px solid rgba(250,204,21,0.3); color:#FACC15;">2019 – 2022</span>
+                    <span class="timeline-type-badge" style="background:rgba(250,204,21,0.1); color:#FACC15; border:1px solid rgba(250,204,21,0.2);">Education</span>
+                  </div>
+                </div>
+                <div class="d-flex flex-column gap-2 mt-3">
+                  <div class="timeline-highlight"><span class="timeline-highlight-dot" style="background:#FACC15;"></span>Graduated with distinction in Computer Science</div>
+                  <div class="timeline-highlight"><span class="timeline-highlight-dot" style="background:#FACC15;"></span>Major coursework: Data Structures, Algorithms, Database Management</div>
+                  <div class="timeline-highlight"><span class="timeline-highlight-dot" style="background:#FACC15;"></span>Led college tech fest committee as Frontend Web Lead</div>
+                  <div class="timeline-highlight"><span class="timeline-highlight-dot" style="background:#FACC15;"></span>Built final year project: E-commerce web application</div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- =========================================================================
-       9. Checkout Simulation Modal
-       ========================================================================= -->
-  <div class="modal-overlay" id="checkoutModalOverlay" role="dialog" aria-modal="true">
-    <div class="checkout-modal-content">
-      <div class="checkout-success-icon">
-        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-          <polyline points="22 4 12 14.01 9 11.01"></polyline>
-        </svg>
+  <div class="container"><div class="section-line"></div></div>
+
+  <!-- ========== PROJECTS SECTION ========== -->
+  <section id="projects" style="padding-top: 6rem; padding-bottom: 6rem;">
+    <div class="container">
+      <div class="text-center mb-4 reveal">
+        <p class="section-title-label">What I've built</p>
+        <h2 class="display-5 fw-black text-white mb-2">Featured <span class="text-gradient">Projects</span></h2>
+        <p class="text-gray mx-auto mb-3" style="max-width:520px;">A curated selection of my mobile apps, websites, and UI/UX work</p>
+        <div class="section-divider"></div>
       </div>
-      <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem;">Order Placed Successfully!</h2>
-      <p style="color: var(--text-muted); font-size: 0.875rem; margin-bottom: 1.5rem;">
-        Thank you for choosing Noble Quality Store. Order confirmation <strong>#NQS-982410</strong> and express dispatch tracking have been transmitted to your email.
-      </p>
-      <div style="background: var(--bg-subtle); padding: 1rem; border-radius: var(--radius-lg); margin-bottom: 1.5rem; text-align: left; font-size: 0.85rem;">
-        <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem;">
-          <span style="color: var(--text-muted);">Total Paid:</span>
-          <strong id="checkoutModalTotalPaid" style="color: var(--amber-600);">$0.00</strong>
-        </div>
-        <div style="display: flex; justify-content: space-between;">
-          <span style="color: var(--text-muted);">Estimated Delivery:</span>
-          <strong>2 - 3 Business Days (Express Air)</strong>
-        </div>
+
+      <!-- Filter tabs -->
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-5 reveal">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="mobile">Mobile Apps</button>
+        <button class="filter-btn" data-filter="website">Websites</button>
+        <button class="filter-btn" data-filter="uiux">UI/UX</button>
       </div>
-      <button class="btn btn-primary-amber" style="width: 100%;" id="checkoutModalCloseBtn">
-        Continue Exploring
-      </button>
-    </div>
-  </div>
 
-  <!-- =========================================================================
-       10. Toast Notification System
-       ========================================================================= -->
-  <div class="toast-container" id="toastContainer" aria-live="assertive"></div>
+      <!-- Projects Grid -->
+      <div class="row g-4" id="projectsGrid">
 
-  <!-- =========================================================================
-       11. Back to Top Floating Button
-       ========================================================================= -->
-  <button class="back-to-top-btn" id="backToTopBtn" aria-label="Back to top" title="Back to top">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-      <line x1="12" y1="19" x2="12" y2="5"></line>
-      <polyline points="5 12 12 5 19 12"></polyline>
-    </svg>
-  </button>
-
-  <!-- =========================================================================
-       12. Mobile-Optimized Accordion Footer (Eliminates excessive vertical height)
-       ========================================================================= -->
-  <footer class="site-footer">
-    <!-- Newsletter Bar (Compact & Sleek) -->
-    <div class="footer-newsletter-section">
-      <div class="container">
-        <div class="newsletter-box">
-          <div class="newsletter-text">
-            <h3>Join the Noble Collective</h3>
-            <p>Private invitations to seasonal drops & 15% off your maiden order.</p>
-          </div>
-          <form class="newsletter-form" id="newsletterForm" novalidate action="javascript:void(0);">
-            <input type="email" 
-                   id="newsletterEmail" 
-                   name="email" 
-                   autocomplete="email" 
-                   class="newsletter-input" 
-                   placeholder="Enter your email address" 
-                   required 
-                   aria-label="Email address for newsletter"
-                   autocapitalize="off"
-                   spellcheck="false">
-            <button type="submit" class="newsletter-btn">Subscribe</button>
-          </form>
-        </div>
-      </div>
-    </div>
-
-    <!-- Main Footer Links (Desktop Grid / Mobile Accordions) -->
-    <div class="footer-links-section">
-      <div class="container footer-grid">
-        
-        <!-- Brand Info & Socials -->
-        <div class="footer-brand-info">
-          <a href="#" class="brand-logo" style="text-decoration: none;">
-            <div class="logo-symbol">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-                <polyline points="2 17 12 22 22 17"></polyline>
-                <polyline points="2 12 12 17 22 12"></polyline>
-              </svg>
+        <!-- Project 1: Noble Furniture -->
+        <div class="col-sm-6 col-lg-4 col-xl-3 project-col" data-category="website">
+          <div class="project-card position-relative">
+            <span class="featured-badge">⭐ Featured</span>
+            <div class="mockup-area">
+              <div class="browser-mockup">
+                <div class="browser-bar">
+                  <span class="browser-dot" style="background:#FF5F57;"></span>
+                  <span class="browser-dot" style="background:#FFBD2E;"></span>
+                  <span class="browser-dot" style="background:#28CA41;"></span>
+                  <span class="browser-url">anitta12345.github.io/noble/</span>
+                </div>
+                <!-- ADD PROJECT SCREENSHOT — replace placeholder below -->
+                <div class="browser-body">
+                  <span class="mockup-placeholder-icon">🌐</span>
+                  <span class="mockup-placeholder-text">Website Preview</span>
+                </div>
+              </div>
             </div>
-            <div class="logo-text">
-              <span class="logo-title">NOBLE<span>.</span></span>
-              <span class="logo-subtitle">QUALITY STORE</span>
-            </div>
-          </a>
-          <p class="footer-brand-desc">
-            Precision industrial design meets acoustic purity. Crafted without compromise for discerning collectors.
-          </p>
-          <div class="footer-socials">
-            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Twitter">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-              </svg>
-            </a>
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Instagram">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-              </svg>
-            </a>
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="GitHub">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-              </svg>
-            </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="LinkedIn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                <rect x="2" y="9" width="4" height="12"></rect>
-                <circle cx="4" cy="4" r="2"></circle>
-              </svg>
-            </a>
-          </div>
-
-          <!-- Mobile Quick Category Chip Navigation -->
-          <div class="footer-mobile-chips">
-            <span class="footer-chip-title">Quick Jump:</span>
-            <div class="footer-chip-group">
-              <a href="#catalog" class="footer-chip-pill" data-category="Audio">Audio</a>
-              <a href="#catalog" class="footer-chip-pill" data-category="Workspace">Workspace</a>
-              <a href="#catalog" class="footer-chip-pill" data-category="Apparel">Apparel</a>
-              <a href="#catalog" class="footer-chip-pill" data-category="Travel">Travel</a>
+            <div class="project-content">
+              <h6 class="project-title">Noble Furniture Store</h6>
+              <p class="project-impact">Live production website with 1000+ monthly visitors</p>
+              <p class="text-gray small mb-2 lh-sm">A premium furniture e-commerce website with elegant UI, smooth animations, product showcase, and responsive layout.</p>
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <span class="tech-pill tech-pill-sky">HTML5</span>
+                <span class="tech-pill tech-pill-sky">CSS3</span>
+                <span class="tech-pill tech-pill-yellow">JavaScript</span>
+                <span class="tech-pill tech-pill-yellow">Bootstrap</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://anitta12345.github.io/noble/" target="_blank" class="btn-live-demo">🚀 Live Demo</a>
+                <a href="https://github.com/anitta12345/noble" target="_blank" class="btn-github-link">🐙 GitHub</a>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Accordion Col 1: Collections -->
-        <div class="footer-col-accordion">
-          <button class="footer-accordion-header" aria-expanded="false">
-            <span class="footer-column-title">Curated Collections</span>
-            <span class="footer-accordion-icon">+</span>
-          </button>
-          <div class="footer-accordion-content">
-            <ul class="footer-links-list">
-              <li><a href="#catalog" class="footer-link" data-category="Audio">Acoustic Precision Audio</a></li>
-              <li><a href="#catalog" class="footer-link" data-category="Workspace">Architectural Workspaces</a></li>
-              <li><a href="#catalog" class="footer-link" data-category="Apparel">Technical Merino Apparel</a></li>
-              <li><a href="#catalog" class="footer-link" data-category="Travel">Ballistic Nylon EDC & Travel</a></li>
-              <li><a href="#catalog" class="footer-link" data-category="all">Limited Atelier Editions</a></li>
-            </ul>
+        <!-- Project 2: BrandSpectra -->
+        <div class="col-sm-6 col-lg-4 col-xl-3 project-col" data-category="website">
+          <div class="project-card card-yellow position-relative">
+            <span class="featured-badge">⭐ Featured</span>
+            <div class="mockup-area">
+              <div class="browser-mockup">
+                <div class="browser-bar">
+                  <span class="browser-dot" style="background:#FF5F57;"></span>
+                  <span class="browser-dot" style="background:#FFBD2E;"></span>
+                  <span class="browser-dot" style="background:#28CA41;"></span>
+                  <span class="browser-url">24matrimony.in/brandspectra/</span>
+                </div>
+                <!-- ADD PROJECT SCREENSHOT -->
+                <div class="browser-body">
+                  <span class="mockup-placeholder-icon">🌐</span>
+                  <span class="mockup-placeholder-text">Website Preview</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h6 class="project-title">BrandSpectra Agency</h6>
+              <p class="project-impact">Delivered for real client, live on production server</p>
+              <p class="text-gray small mb-2 lh-sm">Full-service digital agency website featuring service offerings, portfolio showcase, and smooth scroll animations.</p>
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <span class="tech-pill tech-pill-sky">HTML5</span>
+                <span class="tech-pill tech-pill-sky">CSS3</span>
+                <span class="tech-pill tech-pill-yellow">JavaScript</span>
+                <span class="tech-pill tech-pill-sky">Bootstrap</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://24matrimony.in/brandspectra/" target="_blank" class="btn-live-demo demo-yellow">🚀 Live Demo</a>
+                <a href="https://github.com/anitta12345" target="_blank" class="btn-github-link">🐙 GitHub</a>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Accordion Col 2: Client Concierge -->
-        <div class="footer-col-accordion">
-          <button class="footer-accordion-header" aria-expanded="false">
-            <span class="footer-column-title">Client Concierge</span>
-            <span class="footer-accordion-icon">+</span>
-          </button>
-          <div class="footer-accordion-content">
-            <ul class="footer-links-list">
-              <li><a href="#" class="footer-link" onclick="app.showToast('Connecting you with concierge...', 'info'); return false;">Order Status & Tracking</a></li>
-              <li><a href="#" class="footer-link" onclick="app.showToast('Return portal opened.', 'info'); return false;">Complimentary Returns</a></li>
-              <li><a href="#" class="footer-link" onclick="app.showToast('Warranty: 2-year coverage on all hardware.', 'info'); return false;">2-Year Warranty Portal</a></li>
-              <li><a href="#" class="footer-link" onclick="app.showToast('Live audio consultation: support@noblequalitystore.io', 'info'); return false;">Acoustic Consultation</a></li>
-              <li><a href="#" class="footer-link" onclick="app.showToast('Corporate bespoke orders: vip@noblequalitystore.io', 'info'); return false;">Corporate & Atelier Gifting</a></li>
-            </ul>
+        <!-- Project 3: LedKada -->
+        <div class="col-sm-6 col-lg-4 col-xl-3 project-col" data-category="website">
+          <div class="project-card">
+            <div class="mockup-area">
+              <div class="browser-mockup">
+                <div class="browser-bar">
+                  <span class="browser-dot" style="background:#FF5F57;"></span>
+                  <span class="browser-dot" style="background:#FFBD2E;"></span>
+                  <span class="browser-dot" style="background:#28CA41;"></span>
+                  <span class="browser-url">24matrimony.in/ledkada/</span>
+                </div>
+                <!-- ADD PROJECT SCREENSHOT -->
+                <div class="browser-body">
+                  <span class="mockup-placeholder-icon">🌐</span>
+                  <span class="mockup-placeholder-text">Website Preview</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h6 class="project-title">LedKada E-commerce</h6>
+              <p class="project-impact">Boosted client online sales by enabling digital ordering</p>
+              <p class="text-gray small mb-2 lh-sm">Modern LED products e-commerce platform with product catalog, category filtering, and responsive mobile-first design.</p>
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <span class="tech-pill tech-pill-sky">HTML5</span>
+                <span class="tech-pill tech-pill-sky">CSS3</span>
+                <span class="tech-pill tech-pill-yellow">JavaScript</span>
+                <span class="tech-pill tech-pill-yellow">PHP</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://24matrimony.in/ledkada/" target="_blank" class="btn-live-demo">🚀 Live Demo</a>
+                <a href="https://github.com/anitta12345" target="_blank" class="btn-github-link">🐙 GitHub</a>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Accordion Col 3: Integrity & Policies -->
-        <div class="footer-col-accordion">
-          <button class="footer-accordion-header" aria-expanded="false">
-            <span class="footer-column-title">Integrity & Policies</span>
-            <span class="footer-accordion-icon">+</span>
-          </button>
-          <div class="footer-accordion-content">
-            <ul class="footer-links-list">
-              <li><a href="#" class="footer-link" onclick="return false;">Carbon-Neutral Commitment</a></li>
-              <li><a href="#" class="footer-link" onclick="return false;">Ethical Material Sourcing</a></li>
-              <li><a href="#" class="footer-link" onclick="return false;">Privacy Rights & Security</a></li>
-              <li><a href="#" class="footer-link" onclick="return false;">Terms of Service</a></li>
-              <li><a href="#" class="footer-link" onclick="return false;">Accessibility Conformance</a></li>
-            </ul>
+        <!-- Project 4: WATech -->
+        <div class="col-sm-6 col-lg-4 col-xl-3 project-col" data-category="website">
+          <div class="project-card card-yellow">
+            <div class="mockup-area">
+              <div class="browser-mockup">
+                <div class="browser-bar">
+                  <span class="browser-dot" style="background:#FF5F57;"></span>
+                  <span class="browser-dot" style="background:#FFBD2E;"></span>
+                  <span class="browser-dot" style="background:#28CA41;"></span>
+                  <span class="browser-url">24matrimony.in/watech/</span>
+                </div>
+                <!-- ADD PROJECT SCREENSHOT -->
+                <div class="browser-body">
+                  <span class="mockup-placeholder-icon">🌐</span>
+                  <span class="mockup-placeholder-text">Website Preview</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h6 class="project-title">WATech Solutions</h6>
+              <p class="project-impact">Modernized client's digital presence from scratch</p>
+              <p class="text-gray small mb-2 lh-sm">Professional IT solutions company website with services, case studies, team section, and contact form.</p>
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <span class="tech-pill tech-pill-sky">HTML5</span>
+                <span class="tech-pill tech-pill-yellow">CSS3</span>
+                <span class="tech-pill tech-pill-sky">JavaScript</span>
+                <span class="tech-pill tech-pill-yellow">Bootstrap</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://24matrimony.in/watech/" target="_blank" class="btn-live-demo demo-yellow">🚀 Live Demo</a>
+                <a href="https://github.com/anitta12345" target="_blank" class="btn-github-link">🐙 GitHub</a>
+              </div>
+            </div>
           </div>
         </div>
 
+        <!-- Project 5: Zypeme (Deployed on Google Play Store) -->
+        <div class="col-sm-6 col-lg-4 col-xl-3 project-col" data-category="mobile">
+          <div class="project-card position-relative">
+            <span class="featured-badge">⭐ Play Store</span>
+            <div class="mockup-area">
+              <div class="phone-mockup">
+                <!-- ADD PROJECT SCREENSHOT -->
+                <div class="phone-mockup-content">
+                  <span class="mockup-placeholder-icon">📍</span>
+                  <span class="mockup-placeholder-text">Zypeme<br>Google Play</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h6 class="project-title">Zypeme</h6>
+              <p class="project-impact">Live on Google Play Store — Location-based social app</p>
+              <p class="text-gray small mb-2 lh-sm">Social networking &amp; location-based cross-platform mobile application built with Flutter, Firebase, and real-time geolocation services.</p>
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <span class="tech-pill tech-pill-sky">Flutter</span>
+                <span class="tech-pill tech-pill-sky">Dart</span>
+                <span class="tech-pill tech-pill-yellow">Firebase</span>
+                <span class="tech-pill tech-pill-yellow">REST APIs</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://play.google.com/store/apps/details?id=com.zypeme" target="_blank" rel="noopener noreferrer" class="btn-live-demo">▶ Google Play</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 6: Janabhoomi News (Deployed on Apple App Store) -->
+        <div class="col-sm-6 col-lg-4 col-xl-3 project-col" data-category="mobile">
+          <div class="project-card card-yellow position-relative">
+            <span class="featured-badge">⭐ App Store</span>
+            <div class="mockup-area">
+              <div class="phone-mockup">
+                <!-- ADD PROJECT SCREENSHOT -->
+                <div class="phone-mockup-content">
+                  <span class="mockup-placeholder-icon">📰</span>
+                  <span class="mockup-placeholder-text">Janabhoomi News<br>App Store</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h6 class="project-title">Janabhoomi News</h6>
+              <p class="project-impact">Live on Apple App Store — iOS news application</p>
+              <p class="text-gray small mb-2 lh-sm">Cross-platform WebView news mobile application delivering real-time regional news updates, smooth navigation, and iOS App Store release.</p>
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <span class="tech-pill tech-pill-sky">Flutter</span>
+                <span class="tech-pill tech-pill-yellow">Dart</span>
+                <span class="tech-pill tech-pill-sky">WebView</span>
+                <span class="tech-pill tech-pill-yellow">iOS / Xcode</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://apps.apple.com/in/app/janabhoomi-news/id6756510575" target="_blank" rel="noopener noreferrer" class="btn-live-demo demo-yellow">🍎 App Store</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 7: Healthcare UI -->
+        <div class="col-sm-6 col-lg-4 col-xl-3 project-col" data-category="uiux">
+          <div class="project-card">
+            <div class="mockup-area">
+              <div class="phone-mockup">
+                <!-- ADD PROJECT SCREENSHOT -->
+                <div class="phone-mockup-content">
+                  <span class="mockup-placeholder-icon">🎨</span>
+                  <span class="mockup-placeholder-text">UI/UX Case Study<br>Coming Soon</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-content">
+              <h6 class="project-title">Healthcare Booking UI</h6>
+              <p class="project-impact">Complete design system with 60+ components</p>
+              <p class="text-gray small mb-2 lh-sm">Comprehensive UI/UX case study for a doctor appointment booking app — wireframes, hi-fi prototypes, and design system.</p>
+              <div class="d-flex flex-wrap gap-1 mb-2">
+                <span class="tech-pill tech-pill-sky">Figma</span>
+                <span class="tech-pill tech-pill-yellow">Prototyping</span>
+                <span class="tech-pill tech-pill-sky">Design System</span>
+              </div>
+              <div class="project-actions">
+                <div class="text-center text-gray w-100 py-2 rounded-3 small" style="background:rgba(255,255,255,0.03);">Coming Soon</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <!-- Concise Single Bottom Row: Copyright & Payment Badges -->
-    <div class="footer-bottom-bar">
-      <div class="container footer-bottom-inner">
-        <div class="footer-copyright-text">
-          &copy; 2026 NOBLE QUALITY STORE Inc. All rights reserved.
+  <div class="container"><div class="section-line-yellow"></div></div>
+
+  <!-- ========== SKILLS SECTION ========== -->
+  <section id="skills" style="padding-top: 6rem; padding-bottom: 6rem;">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <p class="section-title-label">What I work with</p>
+        <h2 class="display-5 fw-black text-white mb-2">Skills & <span class="text-gradient">Technologies</span></h2>
+        <p class="text-gray mx-auto mb-3" style="max-width: 520px;">A comprehensive look at the tools and technologies I use to build products</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="row g-4 mb-5">
+        <!-- Mobile Development -->
+        <div class="col-md-6 col-xl-4 reveal">
+          <div class="skill-category-card h-100">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="skill-cat-icon" style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3);">📱</div>
+              <div>
+                <h6 class="fw-bold text-white mb-0">Mobile Development</h6>
+                <p class="text-gray mb-0" style="font-size:0.75rem;">5 technologies</p>
+              </div>
+              <span class="ms-auto skill-cat-avg" style="background:rgba(56,189,248,0.12); color:#38BDF8; border:1px solid rgba(56,189,248,0.3);">86% avg</span>
+            </div>
+            <!-- Skill bars -->
+            <div class="skill-bar-wrapper"><div class="skill-bar-header"><span class="skill-bar-name"><span class="skill-bar-name-icon">📱</span>Flutter</span><span class="skill-bar-pct">92%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div></div>
+            <div class="skill-bar-wrapper"><div class="skill-bar-header"><span class="skill-bar-name"><span class="skill-bar-name-icon">🎯</span>Dart</span><span class="skill-bar-pct">90%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div></div>
+            <div class="skill-bar-wrapper"><div class="skill-bar-header"><span class="skill-bar-name"><span class="skill-bar-name-icon">🔥</span>Firebase</span><span class="skill-bar-pct">82%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div></div>
+            <div class="skill-bar-wrapper"><div class="skill-bar-header"><span class="skill-bar-name"><span class="skill-bar-name-icon">🔗</span>REST APIs</span><span class="skill-bar-pct">85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div></div>
+            <div class="skill-bar-wrapper mb-0"><div class="skill-bar-header"><span class="skill-bar-name"><span class="skill-bar-name-icon">⚡</span>GetX / Provider</span><span class="skill-bar-pct">80%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div></div>
+          </div>
         </div>
-        <div class="payment-badges">
-          <span class="payment-badge-pill">APPLE PAY</span>
-          <span class="payment-badge-pill">GOOGLE PAY</span>
-          <span class="payment-badge-pill">VISA</span>
-          <span class="payment-badge-pill">MASTERCARD</span>
-          <span class="payment-badge-pill">AMEX</span>
-          <span class="payment-badge-pill">STRIPE SECURE</span>
+
+        <!-- Web Development -->
+        <div class="col-md-6 col-xl-4 reveal">
+          <div class="skill-category-card h-100">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="skill-cat-icon" style="background:rgba(250,204,21,0.1); border:1px solid rgba(250,204,21,0.3);">🌐</div>
+              <div>
+                <h6 class="fw-bold text-white mb-0">Web Development</h6>
+                <p class="text-gray mb-0" style="font-size:0.75rem;">5 technologies</p>
+              </div>
+              <span class="ms-auto skill-cat-avg" style="background:rgba(250,204,21,0.12); color:#FACC15; border:1px solid rgba(250,204,21,0.3);">89% avg</span>
+            </div>
+            <div class="skill-bar-wrapper"><div class="skill-bar-header"><span class="skill-bar-name"><span class="skill-bar-name-icon">⚛️</span>React.js</span><span class="skill-bar-pct">88%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div></div>
+            <div class="skill-bar-wrapper"><div class="skill-bar-header"><span class="skill-bar-name"><span class="skill-bar-name-icon">🌐</span>JavaScript</span><span class="skill-bar-pct">86%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="86"></div></div></div>
+            <div class="skill-bar-wrapper"><div class="skill-bar-header"><span class="skill-bar-name"><span class="skill-bar-name-icon">🏗️</span>HTML5</span><span class="skill-bar-pct">95%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div></div>
+            <div class="skill-bar-wrapper"><div class="skill-bar-header"><span class="skill-bar-name"><span class="skill-bar-name-icon">🎨</span>CSS3 / Tailwind</span><span class="skill-bar-pct">90%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div></div>
+            <div class="skill-bar-wrapper mb-0"><div class="skill-bar-header"><span class="skill-bar-name"><span class="skill-bar-name-icon">📐</span>Bootstrap</span><span class="skill-bar-pct">85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div></div>
+          </div>
+        </div>
+
+        <!-- Design & Tools -->
+        <div class="col-md-6 col-xl-4 reveal">
+          <div class="skill-category-card h-100">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div class="skill-cat-icon" style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3);">🎨</div>
+              <div>
+                <h6 class="fw-bold text-white mb-0">Design & Tools</h6>
+                <p class="text-gray mb-0" style="font-size:0.75rem;">5 technologies</p>
+              </div>
+              <span class="ms-auto skill-cat-avg" style="background:rgba(56,189,248,0.12); color:#38BDF8; border:1px solid rgba(56,189,248,0.3);">86% avg</span>
+            </div>
+            <div class="skill-bar-wrapper"><div class="skill-bar-header"><span class="skill-bar-name"><span class="skill-bar-name-icon">✏️</span>Figma</span><span class="skill-bar-pct">88%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div></div>
+            <div class="skill-bar-wrapper"><div class="skill-bar-header"><span class="skill-bar-name"><span class="skill-bar-name-icon">🖼️</span>Adobe Photoshop</span><span class="skill-bar-pct">78%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="78"></div></div></div>
+            <div class="skill-bar-wrapper"><div class="skill-bar-header"><span class="skill-bar-name"><span class="skill-bar-name-icon">🔀</span>Git / GitHub</span><span class="skill-bar-pct">85%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div></div>
+            <div class="skill-bar-wrapper"><div class="skill-bar-header"><span class="skill-bar-name"><span class="skill-bar-name-icon">💻</span>VS Code</span><span class="skill-bar-pct">95%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="95"></div></div></div>
+            <div class="skill-bar-wrapper mb-0"><div class="skill-bar-header"><span class="skill-bar-name"><span class="skill-bar-name-icon">🤖</span>Android Studio</span><span class="skill-bar-pct">82%</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Tag Cloud -->
+      <div class="reveal">
+        <h5 class="text-center fw-bold text-white mb-4">Technologies I've worked with</h5>
+        <div class="d-flex flex-wrap justify-content-center gap-2">
+          <span class="tech-tag tech-tag-sky">Flutter</span>
+          <span class="tech-tag tech-tag-yellow">Dart</span>
+          <span class="tech-tag tech-tag-neutral">React.js</span>
+          <span class="tech-tag tech-tag-sky">JavaScript</span>
+          <span class="tech-tag tech-tag-yellow">TypeScript</span>
+          <span class="tech-tag tech-tag-neutral">HTML5</span>
+          <span class="tech-tag tech-tag-sky">CSS3</span>
+          <span class="tech-tag tech-tag-yellow">Tailwind CSS</span>
+          <span class="tech-tag tech-tag-neutral">Bootstrap</span>
+          <span class="tech-tag tech-tag-sky">Firebase</span>
+          <span class="tech-tag tech-tag-yellow">Figma</span>
+          <span class="tech-tag tech-tag-neutral">Git</span>
+          <span class="tech-tag tech-tag-sky">REST API</span>
+          <span class="tech-tag tech-tag-yellow">GetX</span>
+          <span class="tech-tag tech-tag-neutral">Provider</span>
+          <span class="tech-tag tech-tag-sky">Adobe XD</span>
+          <span class="tech-tag tech-tag-yellow">Photoshop</span>
+          <span class="tech-tag tech-tag-neutral">Android Studio</span>
+          <span class="tech-tag tech-tag-sky">VS Code</span>
+          <span class="tech-tag tech-tag-yellow">Node.js</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><div class="section-line"></div></div>
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section id="contact" style="padding-top: 6rem; padding-bottom: 6rem;">
+    <div class="container">
+      <div class="text-center mb-5 reveal">
+        <p class="section-title-label">Let's work together</p>
+        <h2 class="display-5 fw-black text-white mb-2">Get In <span class="text-gradient">Touch</span></h2>
+        <p class="text-gray mx-auto mb-3" style="max-width:520px;">Have a project in mind or want to discuss an opportunity? I'd love to hear from you!</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="row g-4 g-lg-5">
+        <!-- Left — Quick connect -->
+        <div class="col-lg-6 reveal-left">
+          <div class="glass-card p-4 p-md-5 mb-4">
+            <h5 class="fw-bold text-white mb-2">Let's Connect</h5>
+            <p class="text-gray small mb-4" style="line-height:1.7;">I'm available for freelance projects, full-time roles, and collaborations. Reach out through any channel below and I'll get back to you within 24 hours.</p>
+
+            <div class="d-flex flex-column gap-3">
+              <a href="mailto:anittajoseph339@gmail.com" class="quick-link-item text-decoration-none" style="--ql-color:#38BDF8;" onmouseenter="this.style.borderColor='rgba(56,189,248,0.4)'; this.style.boxShadow='0 4px 20px rgba(56,189,248,0.1)';" onmouseleave="this.style.borderColor='rgba(255,255,255,0.05)'; this.style.boxShadow='none';">
+                <div class="quick-link-icon" style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3);">✉️</div>
+                <div class="flex-grow-1"><p class="quick-link-label mb-0">Email Me</p><p class="quick-link-value mb-0">anittajoseph339@gmail.com</p></div>
+                <span class="quick-link-arrow">→</span>
+              </a>
+              <a href="https://wa.me/919207368917" target="_blank" class="quick-link-item text-decoration-none" onmouseenter="this.style.borderColor='rgba(250,204,21,0.4)'; this.style.boxShadow='0 4px 20px rgba(250,204,21,0.1)';" onmouseleave="this.style.borderColor='rgba(255,255,255,0.05)'; this.style.boxShadow='none';">
+                <div class="quick-link-icon" style="background:rgba(250,204,21,0.1); border:1px solid rgba(250,204,21,0.3);">💬</div>
+                <div class="flex-grow-1"><p class="quick-link-label mb-0">WhatsApp</p><p class="quick-link-value mb-0">Chat with me</p></div>
+                <span class="quick-link-arrow">→</span>
+              </a>
+              <a href="https://linkedin.com/in/anitta-maria-joseph" target="_blank" class="quick-link-item text-decoration-none" onmouseenter="this.style.borderColor='rgba(56,189,248,0.4)'; this.style.boxShadow='0 4px 20px rgba(56,189,248,0.1)';" onmouseleave="this.style.borderColor='rgba(255,255,255,0.05)'; this.style.boxShadow='none';">
+                <div class="quick-link-icon" style="background:rgba(56,189,248,0.1); border:1px solid rgba(56,189,248,0.3);">💼</div>
+                <div class="flex-grow-1"><p class="quick-link-label mb-0">LinkedIn</p><p class="quick-link-value mb-0">Connect professionally</p></div>
+                <span class="quick-link-arrow">→</span>
+              </a>
+              <a href="https://github.com/anitta12345" target="_blank" class="quick-link-item text-decoration-none" onmouseenter="this.style.borderColor='rgba(250,204,21,0.4)'; this.style.boxShadow='0 4px 20px rgba(250,204,21,0.1)';" onmouseleave="this.style.borderColor='rgba(255,255,255,0.05)'; this.style.boxShadow='none';">
+                <div class="quick-link-icon" style="background:rgba(250,204,21,0.1); border:1px solid rgba(250,204,21,0.3);">🐙</div>
+                <div class="flex-grow-1"><p class="quick-link-label mb-0">GitHub</p><p class="quick-link-value mb-0">View my code</p></div>
+                <span class="quick-link-arrow">→</span>
+              </a>
+            </div>
+
+            <!-- Copy email -->
+            <div class="mt-4 pt-4 border-top" style="border-color:rgba(255,255,255,0.05) !important;">
+              <button id="copyEmailBtn" class="btn btn-copy-email" type="button">📋 Copy Email: anittajoseph339@gmail.com</button>
+            </div>
+          </div>
+
+          <!-- Availability -->
+          <div class="availability-card">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <span class="availability-dot"></span>
+              <span class="text-white fw-semibold small">Currently Available</span>
+            </div>
+            <p class="text-gray mb-0" style="font-size:0.75rem; line-height:1.6;">Open to Flutter/React developer roles, freelance projects, and training/mentoring opportunities. Based in Kerala, India — available remotely worldwide.</p>
+          </div>
+        </div>
+
+        <!-- Right — Contact Form -->
+        <div class="col-lg-6 reveal-right">
+          <!-- Form -->
+          <div id="formWrapper" class="glass-card p-4 p-md-5">
+            <h5 class="fw-bold text-white mb-4">Send a Message</h5>
+            <form id="contactForm" novalidate>
+              <div class="row g-3">
+                <div class="col-sm-6">
+                  <label class="form-label-custom">Your Name</label>
+                  <input type="text" id="formName" class="form-control form-input-custom" placeholder="John Doe" />
+                  <p id="errName" class="text-danger mt-1 mb-0" style="font-size:0.75rem;"></p>
+                </div>
+                <div class="col-sm-6">
+                  <label class="form-label-custom">Email Address</label>
+                  <input type="email" id="formEmail" class="form-control form-input-custom" placeholder="john@example.com" />
+                  <p id="errEmail" class="text-danger mt-1 mb-0" style="font-size:0.75rem;"></p>
+                </div>
+              </div>
+              <div class="mt-3">
+                <label class="form-label-custom">Subject</label>
+                <input type="text" id="formSubject" class="form-control form-input-custom" placeholder="Project inquiry / Job opportunity..." />
+                <p id="errSubject" class="text-danger mt-1 mb-0" style="font-size:0.75rem;"></p>
+              </div>
+              <div class="mt-3">
+                <label class="form-label-custom">Message</label>
+                <textarea id="formMessage" rows="5" class="form-control form-input-custom" style="resize:none;" placeholder="Tell me about your project, goals, timeline, and budget..."></textarea>
+                <div class="d-flex justify-content-between mt-1">
+                  <p id="errMessage" class="text-danger mb-0" style="font-size:0.75rem;"></p>
+                  <p id="charCount" class="text-gray mb-0" style="font-size:0.75rem;">0 chars</p>
+                </div>
+              </div>
+              <button type="submit" class="btn btn-submit mt-4">✈ Send Message</button>
+              <p class="text-gray text-center mt-3 mb-0" style="font-size:0.75rem;">
+                Or email me directly at <a href="mailto:anittajoseph339@gmail.com" class="text-sky">anittajoseph339@gmail.com</a>
+              </p>
+            </form>
+          </div>
+
+          <!-- Success state -->
+          <div id="formSuccess" class="success-card" style="display:none;">
+            <div class="success-icon mb-3" style="animation: scroll-bounce 1s ease-in-out infinite;">🎉</div>
+            <h4 class="fw-bold text-white mb-2">Message Sent!</h4>
+            <p class="text-gray small mb-4" style="max-width:320px; margin:0 auto;">Thank you for reaching out! I'll get back to you within 24 hours.</p>
+            <button id="sendAnotherBtn" class="btn px-4 py-2 rounded-3 fw-semibold" style="background:linear-gradient(135deg,#38BDF8,#0EA5E9); color:#09090B;">Send Another</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer-section position-relative">
+    <div class="footer-divider-top"></div>
+    <div class="container position-relative">
+      <div class="row g-4 mb-5">
+        <!-- Brand -->
+        <div class="col-md-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="navbar-brand-logo"><span class="navbar-brand-logo-inner"><span class="text-gradient">A</span></span></span>
+            <span class="fw-bold text-white fs-5">Anitta<span class="text-sky">.</span></span>
+          </div>
+          <p class="text-gray small mb-3" style="max-width:280px; line-height:1.7;">Flutter developer, React enthusiast, and UI/UX designer crafting digital experiences that matter.</p>
+          <div class="d-flex gap-2">
+            <a href="https://github.com/anitta12345" target="_blank" class="footer-social-icon text-decoration-none">🐙</a>
+            <a href="https://linkedin.com/in/anitta-maria-joseph" target="_blank" class="footer-social-icon text-decoration-none">💼</a>
+            <a href="https://wa.me/919207368917" target="_blank" class="footer-social-icon text-decoration-none">💬</a>
+            <a href="mailto:anittajoseph339@gmail.com" class="footer-social-icon text-decoration-none">✉️</a>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="col-md-4">
+          <h6 class="fw-bold text-white small text-uppercase mb-3" style="letter-spacing:2px;">Navigation</h6>
+          <ul class="list-unstyled d-flex flex-column gap-2">
+            <li><a href="#about" class="footer-link text-decoration-none"><span class="footer-link-dot"></span>About</a></li>
+            <li><a href="#experience" class="footer-link text-decoration-none"><span class="footer-link-dot"></span>Experience</a></li>
+            <li><a href="#projects" class="footer-link text-decoration-none"><span class="footer-link-dot"></span>Projects</a></li>
+            <li><a href="#skills" class="footer-link text-decoration-none"><span class="footer-link-dot"></span>Skills</a></li>
+            <li><a href="#contact" class="footer-link text-decoration-none"><span class="footer-link-dot"></span>Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact info -->
+        <div class="col-md-4">
+          <h6 class="fw-bold text-white small text-uppercase mb-3" style="letter-spacing:2px;">Contact</h6>
+          <div class="d-flex flex-column gap-3">
+            <div class="d-flex gap-2">
+              <span class="small">📍</span>
+              <div><p class="text-white small fw-medium mb-0">Location</p><p class="text-gray mb-0" style="font-size:0.75rem;">Kerala, India</p></div>
+            </div>
+            <div class="d-flex gap-2">
+              <span class="small">✉️</span>
+              <div><p class="text-white small fw-medium mb-0">Email</p><a href="mailto:anittajoseph339@gmail.com" class="text-sky text-decoration-none" style="font-size:0.75rem;">anittajoseph339@gmail.com</a></div>
+            </div>
+            <div class="d-flex gap-2">
+              <span class="small">📞</span>
+              <div><p class="text-white small fw-medium mb-0">Phone</p><p class="text-gray mb-0" style="font-size:0.75rem;">+91 9207368917</p></div>
+            </div>
+          </div>
+          <a href="#" class="btn btn-resume mt-3 d-inline-flex align-items-center gap-1" style="font-size:0.75rem; padding:8px 16px;">⬇ Download Resume</a>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3 pt-4" style="border-top: 1px solid rgba(255,255,255,0.05);">
+        <p class="text-gray mb-0" style="font-size:0.75rem;">
+          © <span id="currentYear"></span> Anitta Maria Joseph. Built with <span class="text-sky">Bootstrap</span> & <span class="text-yellow">JavaScript</span>
+        </p>
+        <div class="d-flex align-items-center gap-3">
+          <span class="text-gray" style="font-size:0.75rem;">Made with ❤️ in Kerala, India</span>
+          <button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="btn-scroll-top" title="Back to top">↑</button>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- =========================================================================
-       Persistent Floating Live Concierge Button (ProImprint.com Feature)
-       ========================================================================= -->
-  <aside class="floating-concierge-container" aria-label="Live Customer Concierge">
-    <button class="floating-concierge-btn" id="floatingConciergeBtn" aria-label="Open Live Concierge Chat" title="Chat with Live Specialist">
-      <span class="concierge-live-dot"></span>
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-      </svg>
-      <span class="concierge-btn-text">Live Concierge</span>
-    </button>
-  </aside>
+  <!-- Set current year -->
+  <script>document.getElementById('currentYear').textContent = new Date().getFullYear();</script>
 
-  <!-- Modular Vanilla JavaScript Application -->
-  <script src="app.js" defer></script>
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS -->
+  <script src="js/script.js"></script>
+
 </body>
 </html>
